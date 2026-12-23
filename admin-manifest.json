@@ -1,0 +1,23 @@
+{
+  "name": "암미Q.T 관리자",
+  "short_name": "암미Q.T관리",
+  "description": "상암교회 암미Q.T 원고 편집·공개 설정 관리자 앱",
+  "start_url": "./admin.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F5F0",
+  "theme_color": "#2F4F42",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
