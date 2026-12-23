@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>암미Q.T 관리자</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#2F4F42" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="암미Q.T 관리자" />
+  <link rel="manifest" href="./admin-manifest.json" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --border: #E4DDD0;
+      --border-strong: #D2C8B6;
+      --text: #181D1A;
+      --text-secondary: #4D5751;
+      --text-muted: #758079;
+      --brand: #2F4F42;
+      --brand-hover: #243F34;
+      --brand-soft: #EAF2EE;
+      --danger: #B5382A;
+      --danger-soft: #FCECEB;
+      --accent: #C59B47;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 2px 8px rgba(24, 29, 26, 0.04);
+      --shadow-md: 0 10px 28px rgba(24, 29, 26, 0.08);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    button, input, textarea, select { font-family: inherit; }
+
+    .admin-header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(47, 79, 66, 0.96);
+      color: #FFFFFF;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .header-inner {
+      max-width: 1120px; margin: 0 auto; padding: 12px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 10px; padding: 6px 10px; font-size: 13px; font-weight: 800;
+    }
+    .brand-title { font-size: 17px; font-weight: 800; margin: 0; }
+    .brand-sub { font-size: 12px; color: rgba(255,255,255,0.82); margin: 0; }
+    .header-btns { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px; border-radius: 11px; border: 1px solid var(--border-strong);
+      background: #FFFFFF; color: var(--text); font-size: 13.5px; font-weight: 700;
+      cursor: pointer; min-height: 38px; transition: all 0.15s ease; text-decoration: none;
+    }
+    .btn:hover { border-color: var(--brand); color: var(--brand); }
+    .btn-primary {
+      background: var(--brand); border-color: var(--brand); color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--brand-hover); color: #FFFFFF; }
+    .btn-light {
+      background: #FFFFFF; border-color: transparent; color: var(--brand);
+    }
+    .btn-light:hover { background: #F1EFE8; color: var(--brand); }
+    .btn-ghost-dark {
+      background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.28); color: #FFFFFF;
+    }
+    .btn-ghost-dark:hover { background: rgba(255,255,255,0.22); color: #FFFFFF; }
+    .btn-danger {
+      background: var(--danger-soft); border-color: #F2C9C4; color: var(--danger);
+    }
+    .btn-danger:hover { background: var(--danger); color: #FFFFFF; border-color: var(--danger); }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 18px 18px 64px; }
+
+    .status-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px;
+      padding: 11px 16px; margin-bottom: 16px; font-size: 13.5px; color: var(--text-secondary);
+    }
+    .pill-status {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800;
+    }
+    .pill-lock-on { background: #E9F3EC; color: #245B38; }
+    .pill-lock-off { background: #FDF3DF; color: #8B5A12; }
+
+    .nav-tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 18px;
+    }
+    .nav-tab {
+      border: 1px solid var(--border); background: #FFFFFF; color: var(--text-secondary);
+      border-radius: 13px; padding: 11px 10px; font-size: 14px; font-weight: 800;
+      cursor: pointer; text-align: center; transition: all 0.15s ease;
+    }
+    .nav-tab:hover { border-color: var(--brand); color: var(--brand); }
+    .nav-tab.active {
+      background: var(--brand); border-color: var(--brand); color: #FFFFFF;
+      box-shadow: 0 5px 14px rgba(47, 79, 66, 0.2);
+    }
+
+    .card {
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 20px 22px; box-shadow: var(--shadow-sm); margin-bottom: 16px;
+    }
+    .card-title { margin: 0 0 12px; font-size: 17px; font-weight: 800; color: var(--text); }
+
+    /* Editor 2-column layout */
+    .editor-grid {
+      display: grid; grid-template-columns: 270px 1fr; gap: 16px; align-items: start;
+    }
+    .date-sidebar {
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 14px; position: sticky; top: 74px; max-height: calc(100vh - 96px);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .date-list {
+      overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 2px;
+    }
+    .date-row-btn {
+      width: 100%; text-align: left; border: 1px solid var(--border); background: #FAF9F6;
+      border-radius: 11px; padding: 10px 12px; cursor: pointer; transition: all 0.14s ease;
+    }
+    .date-row-btn:hover { border-color: var(--brand); background: var(--brand-soft); }
+    .date-row-btn.active {
+      background: var(--brand); border-color: var(--brand); color: #FFFFFF;
+    }
+    .date-row-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; opacity: 0.85; }
+    .date-row-ref { font-size: 13.5px; font-weight: 800; margin-top: 2px; }
+
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block; font-size: 13px; font-weight: 800; color: var(--text-secondary); margin-bottom: 6px;
+    }
+    .input, .textarea {
+      width: 100%; padding: 10px 13px; border-radius: 11px; border: 1.5px solid var(--border-strong);
+      background: #FFFFFF; color: var(--text); font-size: 14.5px; line-height: 1.6;
+    }
+    .input:focus, .textarea:focus {
+      outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(47, 79, 66, 0.12);
+    }
+    .textarea { min-height: 100px; resize: vertical; }
+    .textarea.tall { min-height: 180px; }
+
+    .sub-block-card {
+      background: #FAF8F3; border: 1px solid var(--border); border-radius: 13px;
+      padding: 14px; margin-bottom: 10px;
+    }
+    .sub-block-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;
+    }
+    .section-divider {
+      border-top: 1px solid var(--border); margin: 18px 0 16px; padding-top: 16px;
+    }
+    .hint { font-size: 12.5px; color: var(--text-muted); margin: 4px 0 0; }
+
+    /* Toggle Switch */
+    .toggle-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 16px; background: #F4F8F5; border: 1px solid #D3E3D9; border-radius: 14px; margin-bottom: 16px;
+    }
+    .switch-btn {
+      min-width: 72px; height: 36px; border-radius: 999px; border: none; cursor: pointer;
+      font-size: 13px; font-weight: 800; color: #FFFFFF; transition: background 0.16s ease;
+    }
+    .switch-btn.on { background: var(--brand); }
+    .switch-btn.off { background: #9AA39D; }
+
+    /* Preview Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(20, 26, 22, 0.56);
+      backdrop-filter: blur(4px); z-index: 100; display: none;
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-dialog {
+      background: #FAF8F4; border-radius: 22px; width: 100%; max-width: 720px;
+      max-height: 88vh; overflow-y: auto; padding: 22px; box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+    }
+    .pv-section {
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px 18px; margin-bottom: 12px;
+    }
+    .pv-badge {
+      display: inline-block; font-size: 12.5px; font-weight: 800; padding: 4px 10px;
+      border-radius: 999px; margin-bottom: 10px; background: var(--brand-soft); color: var(--brand);
+    }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
+      background: #181D1A; color: #FFFFFF; padding: 11px 18px; border-radius: 999px;
+      font-size: 13.5px; font-weight: 700; opacity: 0; pointer-events: none;
+      transition: all 0.22s ease; z-index: 200; max-width: calc(100vw - 32px); text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 820px) {
+      .editor-grid { grid-template-columns: 1fr; }
+      .date-sidebar { position: static; max-height: 260px; }
+      .nav-tabs { grid-template-columns: repeat(2, 1fr); }
+      .form-grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .install-banner {
+      background: linear-gradient(135deg, #1E352B 0%, #2B4A3D 100%);
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+      display: none;
+    }
+    .install-banner.visible { display: block; }
+    .install-banner-inner {
+      max-width: 1120px; margin: 0 auto; padding: 10px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .install-banner-title { font-size: 13.5px; font-weight: 800; }
+    .install-banner-sub { font-size: 12px; color: rgba(255,255,255,0.82); }
+    .btn-install-now {
+      padding: 8px 15px; border-radius: 999px; border: none;
+      background: #FFFFFF; color: #243F34; font-size: 13px; font-weight: 800;
+      cursor: pointer; min-height: 36px;
+    }
+    .btn-install-dismiss {
+      background: transparent; border: 1px solid rgba(255,255,255,0.3); color: #FFFFFF;
+      border-radius: 999px; width: 30px; height: 30px; cursor: pointer;
+    }
+
+  </style>
+</head>
+<body>
+  <div id="adminInstallBanner" class="install-banner" role="region" aria-label="관리자 앱 설치">
+    <div class="install-banner-inner">
+      <div>
+        <div class="install-banner-title">📲 암미Q.T 관리자 앱을 홈 화면에 설치하세요</div>
+        <div id="adminInstallSub" class="install-banner-sub">앱처럼 바로 열어 원고 편집과 공개 설정을 할 수 있습니다</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button type="button" id="adminInstallBtn" class="btn-install-now">관리자 앱 설치</button>
+        <button type="button" id="adminInstallClose" class="btn-install-dismiss" aria-label="닫기">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="adminInstallModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog" style="max-width:460px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+        <h2 style="margin:0; font-size:18px;">📲 관리자 앱 홈 화면에 추가하기</h2>
+        <button type="button" id="closeAdminInstallModal" class="btn">닫기</button>
+      </div>
+      <div id="adminInstallSteps" style="font-size:14px; line-height:1.7; color:#333;"></div>
+    </div>
+  </div>
+
+  <header class="admin-header">
+    <div class="header-inner">
+      <div class="brand-wrap">
+        <span class="brand-badge">관리자</span>
+        <div>
+          <h1 class="brand-title">암미Q.T 원고·공개 관리</h1>
+          <p class="brand-sub">원고 편집 · 새 달 등록 · 미래 날짜 잠금 · 원클릭 배포</p>
+        </div>
+      </div>
+      <div class="header-btns">
+        <a href="https://rlaqkdnf1111.github.io/sangam-qt/" target="_blank" rel="noopener" class="btn btn-ghost-dark">성도 화면 열기 ↗</a>
+        <button type="button" id="topDownloadBtn" class="btn btn-ghost-dark">💾 JSON 저장</button>
+        <button type="button" id="topPublishBtn" class="btn btn-light">🚀 사이트에 바로 반영</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="status-strip">
+      <div id="statusSummary">원고 불러오는 중...</div>
+      <div id="lockStatusPill"></div>
+    </div>
+
+    <div class="nav-tabs" role="tablist">
+      <button type="button" class="nav-tab active" data-tab="editor">📅 날짜별 편집</button>
+      <button type="button" class="nav-tab" data-tab="import">📋 새 달 원고 붙여넣기</button>
+      <button type="button" class="nav-tab" data-tab="overview">📚 성경 개관 편집</button>
+      <button type="button" class="nav-tab" data-tab="publish">⚙️ 공개 설정 및 배포</button>
+    </div>
+
+    <div id="tabContent"></div>
+  </main>
+
+  <div id="previewModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
+        <h2 id="previewTitle" style="margin:0; font-size:19px;">미리보기</h2>
+        <button type="button" id="closePreviewBtn" class="btn">닫기</button>
+      </div>
+      <div id="previewBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  
+  <script>
+  (function () {
+    "use strict";
+
+    var DEFAULT_REPO = "rlaqkdnf1111/sangam-qt";
+    var DEFAULT_BRANCH = "main";
+    var DEFAULT_PATH = "readings.json";
+    var WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
+
+    var state = {
+      data: null,
+      activeTab: "editor",
+      selectedDate: null,
+      selectedOverviewIdx: 0,
+      dirty: false
+    };
+
+    function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+    function escHtml(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    var toastTimer = null;
+    function showToast(msg) {
+      var el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2800);
+    }
+
+    function formatDateLabel(dateStr) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return dateStr;
+      var parts = dateStr.split("-");
+      var y = parseInt(parts[0], 10), m = parseInt(parts[1], 10), d = parseInt(parts[2], 10);
+      var dt = new Date(y, m - 1, d);
+      return y + "년 " + m + "월 " + d + "일 (" + WEEKDAYS[dt.getDay()] + ")";
+    }
+
+    function ensureDataShape(d) {
+      if (!d || typeof d !== "object") d = {};
+      if (!Array.isArray(d.readings)) d.readings = [];
+      if (!Array.isArray(d.overviews)) d.overviews = [];
+      if (!d.settings || typeof d.settings !== "object") d.settings = { lockFutureDates: true };
+      if (typeof d.settings.lockFutureDates !== "boolean") d.settings.lockFutureDates = true;
+      d.readings.sort(function (a, b) { return (a.date || "").localeCompare(b.date || ""); });
+      return d;
+    }
+
+    function getSelectedReading() {
+      if (!state.data || !state.data.readings.length) return null;
+      var found = state.data.readings.find(function (r) { return r.date === state.selectedDate; });
+      if (!found) {
+        found = state.data.readings[0];
+        state.selectedDate = found.date;
+      }
+      return found;
+    }
+
+    function updateStatusStrip() {
+      var sum = document.getElementById("statusSummary");
+      var pill = document.getElementById("lockStatusPill");
+      var count = state.data ? state.data.readings.length : 0;
+      var ovCount = state.data ? state.data.overviews.length : 0;
+      if (sum) {
+        sum.innerHTML =
+          "등록된 큐티 <strong>" + count + "일</strong> · 성경 개관 <strong>" + ovCount + "편</strong>" +
+          (state.dirty ? " · <span style=\"color:#B5382A; font-weight:800;\">수정 사항 있음 (반영 필요)</span>" : " · 최신 상태");
+      }
+      if (pill && state.data) {
+        var locked = state.data.settings.lockFutureDates !== false;
+        pill.innerHTML = locked
+          ? "<span class=\"pill-status pill-lock-on\">🔒 미래 날짜 잠금 ON (오늘·이전 날짜만 열람)</span>"
+          : "<span class=\"pill-status pill-lock-off\">🔓 미래 날짜 잠금 OFF (전체 미리보기 허용)</span>";
+      }
+    }
+
+    function renderEditorTab() {
+      var readings = state.data.readings;
+      var cur = getSelectedReading();
+
+      var sidebarHtml =
+        "<aside class=\"date-sidebar\">" +
+          "<div style=\"display:flex; gap:6px;\">" +
+            "<button type=\"button\" id=\"addDateBtn\" class=\"btn btn-primary\" style=\"flex:1;\">+ 새 날짜 추가</button>" +
+          "</div>" +
+          "<div class=\"date-list\">" +
+            readings.map(function (r) {
+              return (
+                "<button type=\"button\" class=\"date-row-btn" + (cur && r.date === cur.date ? " active" : "") + "\" data-select-date=\"" + escHtml(r.date) + "\">" +
+                  "<div class=\"date-row-top\"><span>" + escHtml(r.date) + "</span><span>" + escHtml(r.book || "") + "</span></div>" +
+                  "<div class=\"date-row-ref\">" + escHtml(r.reference || "(본문 미입력)") + "</div>" +
+                "</button>"
+              );
+            }).join("") +
+          "</div>" +
+        "</aside>";
+
+      if (!cur) {
+        return "<div class=\"editor-grid\">" + sidebarHtml + "<div class=\"card\">날짜를 추가해 주세요.</div></div>";
+      }
+
+      var flowText = (cur.flow || []).join("\n");
+      var scrHtml = (cur.scripture || []).map(function (sec, i) {
+        var versesText = (sec.verses || []).map(function (v) { return (v.num ? v.num + " " : "") + v.text; }).join("\n");
+        return (
+          "<div class=\"sub-block-card\" data-scr-idx=\"" + i + "\">" +
+            "<div class=\"sub-block-head\">" +
+              "<strong>본문 단락 " + (i + 1) + "</strong>" +
+              "<button type=\"button\" class=\"btn btn-danger\" style=\"min-height:30px; padding:4px 9px; font-size:12px;\" data-del-scr=\"" + i + "\">삭제</button>" +
+            "</div>" +
+            "<div class=\"field\"><label>소제목</label><input type=\"text\" class=\"input scr-title\" value=\"" + escHtml(sec.title || "") + "\" /></div>" +
+            "<div class=\"field\" style=\"margin-bottom:0;\"><label>본문 (한 줄에 한 절, 예: 1 우리 중에 이루어진 사실에 대하여...)</label>" +
+            "<textarea class=\"textarea scr-verses\">" + escHtml(versesText) + "</textarea></div>" +
+          "</div>"
+        );
+      }).join("");
+
+      var comHtml = (cur.commentary || []).map(function (sec, i) {
+        var parasText = (sec.paragraphs || []).join("\n\n");
+        return (
+          "<div class=\"sub-block-card\" data-com-idx=\"" + i + "\">" +
+            "<div class=\"sub-block-head\">" +
+              "<strong>해설 단락 " + (i + 1) + " (본문 " + (i + 1) + "과 자동 연결)</strong>" +
+              "<button type=\"button\" class=\"btn btn-danger\" style=\"min-height:30px; padding:4px 9px; font-size:12px;\" data-del-com=\"" + i + "\">삭제</button>" +
+            "</div>" +
+            "<div class=\"field\"><label>해설 소제목</label><input type=\"text\" class=\"input com-title\" value=\"" + escHtml(sec.title || "") + "\" /></div>" +
+            "<div class=\"field\" style=\"margin-bottom:0;\"><label>해설 내용 (빈 줄로 문단 구분)</label>" +
+            "<textarea class=\"textarea com-paras\">" + escHtml(parasText) + "</textarea></div>" +
+          "</div>"
+        );
+      }).join("");
+
+      var q1 = (cur.questions && cur.questions[0]) ? cur.questions[0].text : "";
+      var q2 = (cur.questions && cur.questions[1]) ? cur.questions[1].text : "";
+
+      var formHtml =
+        "<section class=\"card\">" +
+          "<div style=\"display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:14px;\">" +
+            "<h2 class=\"card-title\" style=\"margin:0;\">" + escHtml(cur.dateLabel || cur.date) + " 편집</h2>" +
+            "<div style=\"display:flex; gap:8px; flex-wrap:wrap;\">" +
+              "<button type=\"button\" id=\"previewReadingBtn\" class=\"btn\">👁️ 미리보기</button>" +
+              "<button type=\"button\" id=\"saveReadingBtn\" class=\"btn btn-primary\">✓ 이 날짜 저장</button>" +
+              "<button type=\"button\" id=\"deleteReadingBtn\" class=\"btn btn-danger\">삭제</button>" +
+            "</div>" +
+          "</div>" +
+
+          "<div class=\"form-grid-2\">" +
+            "<div class=\"field\"><label>날짜 (YYYY-MM-DD)</label><input type=\"date\" id=\"fDate\" class=\"input\" value=\"" + escHtml(cur.date) + "\" /></div>" +
+            "<div class=\"field\"><label>성경 권명</label><input type=\"text\" id=\"fBook\" class=\"input\" value=\"" + escHtml(cur.book || "") + "\" placeholder=\"예: 누가복음\" /></div>" +
+          "</div>" +
+          "<div class=\"form-grid-2\">" +
+            "<div class=\"field\"><label>성경 본문 범위</label><input type=\"text\" id=\"fRef\" class=\"input\" value=\"" + escHtml(cur.reference || "") + "\" placeholder=\"예: 누가복음 1장 1-25절\" /></div>" +
+            "<div class=\"field\"><label>해설 대표 제목</label><input type=\"text\" id=\"fHeadline\" class=\"input\" value=\"" + escHtml(cur.commentaryHeadline || "") + "\" /></div>" +
+          "</div>" +
+
+          "<div class=\"field\">" +
+            "<label>🌿 말씀의 흐름 (한 줄에 한 항목)</label>" +
+            "<textarea id=\"fFlow\" class=\"textarea\">" + escHtml(flowText) + "</textarea>" +
+          "</div>" +
+
+          "<div class=\"section-divider\">" +
+            "<div style=\"display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;\">" +
+              "<strong>📖 성경 본문 단락</strong>" +
+              "<button type=\"button\" id=\"addScrBtn\" class=\"btn\" style=\"min-height:32px; padding:5px 10px; font-size:12.5px;\">+ 본문 단락 추가</button>" +
+            "</div>" +
+            scrHtml +
+          "</div>" +
+
+          "<div class=\"section-divider\">" +
+            "<div style=\"display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;\">" +
+              "<strong>💡 말씀 해설 단락</strong>" +
+              "<button type=\"button\" id=\"addComBtn\" class=\"btn\" style=\"min-height:32px; padding:5px 10px; font-size:12.5px;\">+ 해설 단락 추가</button>" +
+            "</div>" +
+            comHtml +
+          "</div>" +
+
+          "<div class=\"section-divider\">" +
+            "<div class=\"field\"><label>✍️ 묵상 질문 1</label><textarea id=\"fQ1\" class=\"textarea\" style=\"min-height:70px;\">" + escHtml(q1) + "</textarea></div>" +
+            "<div class=\"field\"><label>✍️ 묵상 질문 2</label><textarea id=\"fQ2\" class=\"textarea\" style=\"min-height:70px;\">" + escHtml(q2) + "</textarea></div>" +
+            "<p class=\"hint\">※ 3번 질문(“오늘 말씀 가운데 주신 생각이나 은혜가 있다면 무엇인가요?”)은 모든 날짜에 자동으로 표시됩니다.</p>" +
+          "</div>" +
+
+          "<div class=\"section-divider\">" +
+            "<div class=\"field\"><label>🙏 오늘의 기도</label><textarea id=\"fPrayer\" class=\"textarea\">" + escHtml(cur.prayer || "") + "</textarea></div>" +
+          "</div>" +
+        "</section>";
+
+      return "<div class=\"editor-grid\">" + sidebarHtml + formHtml + "</div>";
+    }
+
+    function renderImportTab() {
+      return (
+        "<section class=\"card\">" +
+          "<h2 class=\"card-title\">📋 새 달 원고 일괄 붙여넣기</h2>" +
+          "<p style=\"font-size:14px; color:var(--text-secondary); margin:0 0 14px;\">구글 문서에서 작성한 다음 달 큐티 원고를 통째로 복사해 붙여 넣으면 날짜별로 자동 분리해 추가합니다. 같은 날짜가 이미 있으면 새 내용으로 덮어씁니다.</p>" +
+          "<div class=\"form-grid-2\">" +
+            "<div class=\"field\"><label>적용 연도</label><input type=\"number\" id=\"impYear\" class=\"input\" value=\"2027\" /></div>" +
+            "<div class=\"field\"><label>기본 성경 권명 (비워두면 본문에서 자동 인식)</label><input type=\"text\" id=\"impBook\" class=\"input\" placeholder=\"예: 출애굽기\" /></div>" +
+          "</div>" +
+          "<div class=\"field\">" +
+            "<label>원고 텍스트 붙여넣기</label>" +
+            "<textarea id=\"impText\" class=\"textarea tall\" style=\"min-height:260px;\" placeholder=\"예:\n2월 1일 (월)\n출애굽기 4장 1-17절\n\n말씀의 흐름\n- ...\n\n본문\n1) 소제목\n1 모세가 대답하여 이르되...\n\n해설\n“대표 제목”\n1. 소제목\n해설 내용...\n\n질문\n1. ...\n2. ...\n\n기도\n하나님...\"></textarea>" +
+          "</div>" +
+          "<div style=\"display:flex; gap:10px; flex-wrap:wrap;\">" +
+            "<button type=\"button\" id=\"runImportBtn\" class=\"btn btn-primary\">✨ 자동 분석해서 원고 추가하기</button>" +
+          "</div>" +
+          "<div id=\"impResult\" style=\"margin-top:14px; font-size:14px;\"></div>" +
+        "</section>"
+      );
+    }
+
+    function renderOverviewTab() {
+      var ovs = state.data.overviews;
+      if (state.selectedOverviewIdx >= ovs.length) state.selectedOverviewIdx = 0;
+      var cur = ovs[state.selectedOverviewIdx];
+
+      var tabs =
+        "<div style=\"display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;\">" +
+          ovs.map(function (ov, idx) {
+            return "<button type=\"button\" class=\"btn" + (idx === state.selectedOverviewIdx ? " btn-primary" : "") + "\" data-sel-ov=\"" + idx + "\">" + escHtml(ov.title || ("개관 " + (idx + 1))) + "</button>";
+          }).join("") +
+          "<button type=\"button\" id=\"addOvBtn\" class=\"btn\">+ 새 개관 추가</button>" +
+        "</div>";
+
+      if (!cur) return "<section class=\"card\">" + tabs + "<p>개관을 추가해 주세요.</p></section>";
+
+      var secHtml = (cur.sections || []).map(function (s, i) {
+        var text = (s.items || []).map(function (it) {
+          if (it.type === "bullet") return "- " + it.text;
+          if (it.type === "subhead") return "## " + it.text;
+          return it.text;
+        }).join("\n\n");
+        return (
+          "<div class=\"sub-block-card\" data-ov-sec=\"" + i + "\">" +
+            "<div class=\"field\"><label>" + (i + 1) + "쪽 소제목</label><input type=\"text\" class=\"input ov-sec-head\" value=\"" + escHtml(s.heading || "") + "\" /></div>" +
+            "<div class=\"field\" style=\"margin-bottom:0;\"><label>내용 (목록은 줄 앞에 <code>- </code>, 작은 제목은 <code>## </code>)</label>" +
+            "<textarea class=\"textarea ov-sec-body\" style=\"min-height:130px;\">" + escHtml(text) + "</textarea></div>" +
+          "</div>"
+        );
+      }).join("");
+
+      return (
+        "<section class=\"card\">" +
+          tabs +
+          "<div class=\"field\"><label>개관 제목</label><input type=\"text\" id=\"ovTitle\" class=\"input\" value=\"" + escHtml(cur.title || "") + "\" /></div>" +
+          secHtml +
+          "<div style=\"display:flex; gap:8px; justify-content:space-between; flex-wrap:wrap; margin-top:12px;\">" +
+            "<button type=\"button\" id=\"saveOvBtn\" class=\"btn btn-primary\">✓ 이 개관 저장</button>" +
+            "<button type=\"button\" id=\"delOvBtn\" class=\"btn btn-danger\">이 개관 삭제</button>" +
+          "</div>" +
+        "</section>"
+      );
+    }
+
+    function renderPublishTab() {
+      var locked = state.data.settings.lockFutureDates !== false;
+      var savedToken = lsGet("ammi_admin_gh_token") || "";
+      var savedRepo = lsGet("ammi_admin_gh_repo") || DEFAULT_REPO;
+
+      return (
+        "<section class=\"card\">" +
+          "<h2 class=\"card-title\">🔒 날짜 공개 설정</h2>" +
+          "<div class=\"toggle-row\">" +
+            "<div>" +
+              "<strong style=\"font-size:15px; display:block; margin-bottom:2px;\">미래 날짜 미리보기 잠금</strong>" +
+              "<span style=\"font-size:13.5px; color:var(--text-secondary);\">켜두면 성도님 화면에서 <strong>오늘과 이전 날짜만</strong> 볼 수 있고, 내일 이후 날짜는 해당 날짜가 되면 자동으로 열립니다.</span>" +
+            "</div>" +
+            "<button type=\"button\" id=\"toggleLockBtn\" class=\"switch-btn " + (locked ? "on" : "off") + "\">" + (locked ? "ON" : "OFF") + "</button>" +
+          "</div>" +
+        "</section>" +
+
+        "<section class=\"card\">" +
+          "<h2 class=\"card-title\">🚀 GitHub 사이트에 바로 반영하기</h2>" +
+          "<p style=\"font-size:14px; color:var(--text-secondary); margin:0 0 14px;\">편집한 원고와 잠금 설정을 <code>readings.json</code>으로 사이트에 바로 반영합니다. 반영 후 약 1분 뒤 성도님 앱과 사이트에 자동 적용됩니다.</p>" +
+          "<div class=\"form-grid-2\">" +
+            "<div class=\"field\"><label>GitHub 저장소</label><input type=\"text\" id=\"ghRepo\" class=\"input\" value=\"" + escHtml(savedRepo) + "\" /></div>" +
+            "<div class=\"field\"><label>커밋 메시지</label><input type=\"text\" id=\"ghMsg\" class=\"input\" value=\"암미Q.T 원고 및 설정 업데이트\" /></div>" +
+          "</div>" +
+          "<div class=\"field\">" +
+            "<label>GitHub 개인 액세스 토큰 (Personal Access Token · 이 브라우저에만 저장)</label>" +
+            "<input type=\"password\" id=\"ghToken\" class=\"input\" value=\"" + escHtml(savedToken) + "\" placeholder=\"github_pat_... 또는 ghp_...\" />" +
+            "<p class=\"hint\">발급 방법: GitHub → 우측 상단 프로필 → Settings → Developer settings → Personal access tokens → Fine-grained tokens → 저장소 <strong>sangam-qt</strong> 선택 후 <strong>Contents: Read and write</strong> 권한으로 생성</p>" +
+          "</div>" +
+          "<div style=\"display:flex; gap:10px; flex-wrap:wrap; align-items:center;\">" +
+            "<button type=\"button\" id=\"publishNowBtn\" class=\"btn btn-primary\">🚀 지금 사이트에 바로 반영하기</button>" +
+            "<button type=\"button\" id=\"downloadJsonBtn\" class=\"btn\">💾 readings.json 파일로 저장 (수동 업로드용)</button>" +
+          "</div>" +
+          "<div id=\"publishLog\" style=\"margin-top:12px; font-size:13.5px; font-weight:700;\"></div>" +
+        "</section>" +
+
+        "<section class=\"card\">" +
+          "<h2 class=\"card-title\">📂 백업 파일 불러오기</h2>" +
+          "<p style=\"font-size:13.5px; color:var(--text-secondary); margin:0 0 10px;\">컴퓨터에 저장해 둔 <code>readings.json</code> 파일을 불러와 이어서 편집할 수 있습니다.</p>" +
+          "<input type=\"file\" id=\"uploadJsonInput\" accept=\".json,application/json\" />" +
+        "</section>"
+      );
+    }
+
+    function readEditorIntoSelected() {
+      var cur = getSelectedReading();
+      if (!cur) return;
+      var newDate = (document.getElementById("fDate").value || "").trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(newDate)) {
+        cur.date = newDate;
+        cur.dateLabel = formatDateLabel(newDate);
+        state.selectedDate = newDate;
+      }
+      cur.book = (document.getElementById("fBook").value || "").trim();
+      cur.reference = (document.getElementById("fRef").value || "").trim();
+      cur.commentaryHeadline = (document.getElementById("fHeadline").value || "").trim();
+      cur.flow = (document.getElementById("fFlow").value || "").split("\n").map(function (s) { return s.replace(/^[-•·]\s*/, "").trim(); }).filter(Boolean);
+
+      var scrNodes = document.querySelectorAll("[data-scr-idx]");
+      var newScr = [];
+      scrNodes.forEach(function (node, idx) {
+        var title = (node.querySelector(".scr-title").value || "").trim();
+        var raw = (node.querySelector(".scr-verses").value || "").split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
+        var verses = raw.map(function (line) {
+          var m = line.match(/^(\d+)\s+(.+)$/);
+          return m ? { num: m[1], text: m[2] } : { num: "", text: line };
+        });
+        newScr.push({
+          id: "p" + (idx + 1),
+          number: idx + 1,
+          title: title,
+          linkedCommentaryId: "c" + (idx + 1),
+          verses: verses
+        });
+      });
+
+      var comNodes = document.querySelectorAll("[data-com-idx]");
+      var newCom = [];
+      comNodes.forEach(function (node, idx) {
+        var title = (node.querySelector(".com-title").value || "").trim();
+        var paras = (node.querySelector(".com-paras").value || "").split(/\n\s*\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        newCom.push({
+          id: "c" + (idx + 1),
+          number: idx + 1,
+          title: title,
+          linkedScriptureId: idx < newScr.length ? "p" + (idx + 1) : null,
+          paragraphs: paras
+        });
+      });
+      newScr.forEach(function (s, idx) {
+        s.linkedCommentaryId = idx < newCom.length ? "c" + (idx + 1) : null;
+      });
+
+      cur.scripture = newScr;
+      cur.commentary = newCom;
+      var q1 = (document.getElementById("fQ1").value || "").trim();
+      var q2 = (document.getElementById("fQ2").value || "").trim();
+      cur.questions = [];
+      if (q1) cur.questions.push({ id: cur.date + "-q1", text: q1 });
+      if (q2) cur.questions.push({ id: cur.date + "-q2", text: q2 });
+      cur.prayer = (document.getElementById("fPrayer").value || "").trim();
+
+      state.data.readings.sort(function (a, b) { return a.date.localeCompare(b.date); });
+      state.dirty = true;
+      updateStatusStrip();
+    }
+
+    function parseBulkText(rawText, year, defaultBook) {
+      var lines = rawText.replace(/\r\n/g, "\n").split("\n");
+      var blocks = [];
+      var curBlock = null;
+      var dateRe = /^(?:(\d{4})년\s*)?(\d{1,2})월\s*(\d{1,2})일(?:\s*\([일월화수목금토]\))?/;
+
+      lines.forEach(function (line) {
+        var trimmed = line.trim();
+        var m = trimmed.match(dateRe);
+        if (m && trimmed.length < 28) {
+          if (curBlock) blocks.push(curBlock);
+          var y = m[1] ? parseInt(m[1], 10) : year;
+          var mo = String(parseInt(m[2], 10)).padStart(2, "0");
+          var da = String(parseInt(m[3], 10)).padStart(2, "0");
+          curBlock = { date: y + "-" + mo + "-" + da, lines: [] };
+        } else if (curBlock) {
+          curBlock.lines.push(line);
+        }
+      });
+      if (curBlock) blocks.push(curBlock);
+
+      return blocks.map(function (b) {
+        var mode = "head";
+        var ref = "";
+        var flow = [];
+        var scr = [];
+        var com = [];
+        var headline = "";
+        var qs = [];
+        var prayerLines = [];
+
+        b.lines.forEach(function (raw) {
+          var l = raw.trim();
+          if (!l) return;
+          if (/^(🌿\s*)?말씀의\s*흐름/.test(l)) { mode = "flow"; return; }
+          if (/^(📖\s*)?(성경\s*)?본문$/.test(l)) { mode = "scr"; return; }
+          if (/^(💡\s*)?(말씀\s*)?해설$/.test(l)) { mode = "com"; return; }
+          if (/^(✍️\s*)?(묵상\s*)?질문/.test(l)) { mode = "q"; return; }
+          if (/^(🙏\s*)?(오늘의\s*)?기도/.test(l)) { mode = "prayer"; return; }
+
+          if (mode === "head") {
+            if (!ref) ref = l;
+          } else if (mode === "flow") {
+            flow.push(l.replace(/^[-•·*]\s*/, ""));
+          } else if (mode === "scr") {
+            var sm = l.match(/^(\d+)\)\s*(.+)$/);
+            if (sm) {
+              scr.push({ id: "p" + (scr.length + 1), number: scr.length + 1, title: sm[2], linkedCommentaryId: null, verses: [] });
+            } else {
+              if (!scr.length) scr.push({ id: "p1", number: 1, title: "", linkedCommentaryId: null, verses: [] });
+              var vm = l.match(/^(\d+)\s+(.+)$/);
+              scr[scr.length - 1].verses.push(vm ? { num: vm[1], text: vm[2] } : { num: "", text: l });
+            }
+          } else if (mode === "com") {
+            var cm = l.match(/^(\d+)\.\s*(.+)$/);
+            if (!com.length && !headline && !cm && (/^[“"']/.test(l) || l.length < 48)) {
+              headline = l.replace(/^[“"']+|[”"']+$/g, "");
+            } else if (cm) {
+              com.push({ id: "c" + (com.length + 1), number: com.length + 1, title: cm[2], linkedScriptureId: null, paragraphs: [] });
+            } else {
+              if (!com.length) com.push({ id: "c1", number: 1, title: "", linkedScriptureId: null, paragraphs: [] });
+              com[com.length - 1].paragraphs.push(l);
+            }
+          } else if (mode === "q") {
+            var qText = l.replace(/^\d+[\.\)]\s*/, "");
+            qs.push({ id: b.date + "-q" + (qs.length + 1), text: qText });
+          } else if (mode === "prayer") {
+            prayerLines.push(l);
+          }
+        });
+
+        scr.forEach(function (s, i) { if (i < com.length) s.linkedCommentaryId = com[i].id; });
+        com.forEach(function (c, i) { if (i < scr.length) c.linkedScriptureId = scr[i].id; });
+
+        var bookName = defaultBook;
+        if (!bookName && ref) {
+          var bm = ref.match(/^([가-힣]+)/);
+          if (bm) bookName = bm[1];
+        }
+
+        return {
+          date: b.date,
+          dateLabel: formatDateLabel(b.date),
+          book: bookName || "",
+          reference: ref,
+          commentaryHeadline: headline,
+          flow: flow,
+          scripture: scr,
+          commentary: com,
+          questions: qs,
+          prayer: prayerLines.join(" ")
+        };
+      });
+    }
+
+    function openPreviewModal(reading) {
+      var titleEl = document.getElementById("previewTitle");
+      var bodyEl = document.getElementById("previewBody");
+      titleEl.textContent = "미리보기 · " + (reading.dateLabel || reading.date) + " (" + (reading.reference || "") + ")";
+      var html = "";
+      if (reading.flow && reading.flow.length) {
+        html += "<div class=\"pv-section\"><span class=\"pv-badge\">🌿 말씀의 흐름</span><ul>" +
+          reading.flow.map(function (f) { return "<li>" + escHtml(f) + "</li>"; }).join("") + "</ul></div>";
+      }
+      if (reading.scripture && reading.scripture.length) {
+        html += "<div class=\"pv-section\"><span class=\"pv-badge\">📖 본문</span>" +
+          reading.scripture.map(function (s) {
+            return "<p style=\"font-weight:800; margin:10px 0 6px;\">" + s.number + ") " + escHtml(s.title) + "</p>" +
+              s.verses.map(function (v) { return "<div style=\"margin-bottom:4px;\"><strong>" + escHtml(v.num) + "</strong> " + escHtml(v.text) + "</div>"; }).join("");
+          }).join("") + "</div>";
+      }
+      if (reading.commentary && reading.commentary.length) {
+        html += "<div class=\"pv-section\"><span class=\"pv-badge\">💡 해설</span>" +
+          (reading.commentaryHeadline ? "<p style=\"font-weight:800; color:#8F601A;\">“" + escHtml(reading.commentaryHeadline) + "”</p>" : "") +
+          reading.commentary.map(function (c) {
+            return "<p style=\"font-weight:800; margin:10px 0 6px;\">" + c.number + ". " + escHtml(c.title) + "</p>" +
+              c.paragraphs.map(function (p) { return "<p style=\"margin:0 0 8px;\">" + escHtml(p) + "</p>"; }).join("");
+          }).join("") + "</div>";
+      }
+      html += "<div class=\"pv-section\"><span class=\"pv-badge\">✍️ 질문과 묵상</span>" +
+        (reading.questions || []).map(function (q, i) { return "<p>" + (i + 1) + ". " + escHtml(q.text) + "</p>"; }).join("") +
+        "<p>" + ((reading.questions || []).length + 1) + ". 오늘 말씀 가운데 주신 생각이나 은혜가 있다면 무엇인가요? (자동 고정)</p></div>";
+      if (reading.prayer) {
+        html += "<div class=\"pv-section\"><span class=\"pv-badge\">🙏 오늘의 기도</span><p style=\"margin:0;\">" + escHtml(reading.prayer) + "</p></div>";
+      }
+      bodyEl.innerHTML = html;
+      document.getElementById("previewModal").classList.add("open");
+    }
+
+    function downloadReadingsJson() {
+      var blob = new Blob([JSON.stringify(state.data, null, 2)], { type: "application/json;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "readings.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("readings.json 파일을 저장했습니다.");
+    }
+
+    function utf8ToBase64(str) {
+      var bytes = new TextEncoder().encode(str);
+      var bin = "";
+      for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    async function publishToGitHub() {
+      var repoEl = document.getElementById("ghRepo");
+      var tokenEl = document.getElementById("ghToken");
+      var msgEl = document.getElementById("ghMsg");
+      var logEl = document.getElementById("publishLog");
+
+      var repo = (repoEl ? repoEl.value.trim() : (lsGet("ammi_admin_gh_repo") || DEFAULT_REPO));
+      var token = (tokenEl ? tokenEl.value.trim() : (lsGet("ammi_admin_gh_token") || ""));
+      var msg = (msgEl && msgEl.value.trim()) ? msgEl.value.trim() : "암미Q.T 원고 및 설정 업데이트";
+
+      if (!token) {
+        state.activeTab = "publish";
+        render();
+        showToast("먼저 GitHub 개인 액세스 토큰을 입력해 주세요.");
+        return;
+      }
+
+      lsSet("ammi_admin_gh_repo", repo);
+      lsSet("ammi_admin_gh_token", token);
+
+      if (logEl) { logEl.style.color = "#2F4F42"; logEl.textContent = "⏳ GitHub에 반영 중입니다..."; }
+      showToast("GitHub에 반영 중입니다...");
+
+      var apiUrl = "https://api.github.com/repos/" + repo + "/contents/" + DEFAULT_PATH;
+
+
+      try {
+        var sha = null;
+        var getRes = await fetch(apiUrl + "?ref=" + DEFAULT_BRANCH, {
+          headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" }
+        });
+        if (getRes.ok) {
+          var getData = await getRes.json();
+          sha = getData.sha;
+        }
+        var bodyObj = {
+          message: msg,
+          branch: DEFAULT_BRANCH,
+          content: utf8ToBase64(JSON.stringify(state.data, null, 2))
+        };
+        if (sha) bodyObj.sha = sha;
+
+        var putRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers: {
+            "Authorization": "Bearer " + token,
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(bodyObj)
+        });
+        if (!putRes.ok) {
+          var errJson = await putRes.json().catch(function () { return {}; });
+          throw new Error(errJson.message || ("HTTP " + putRes.status));
+        }
+        state.dirty = false;
+        updateStatusStrip();
+        if (logEl) { logEl.style.color = "#245B38"; logEl.textContent = "✅ 사이트 반영 완료! 약 1분 뒤 암미Q.T에 자동 적용됩니다."; }
+        showToast("사이트에 반영되었습니다! (약 1분 후 적용)");
+      } catch (err) {
+        if (logEl) { logEl.style.color = "#B5382A"; logEl.textContent = "❌ 반영 실패: " + err.message; }
+        showToast("반영 실패: 토큰 권한을 확인해 주세요.");
+      }
+    }
+
+    function bindTabEvents() {
+      if (state.activeTab === "editor") {
+        document.querySelectorAll("[data-select-date]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            state.selectedDate = btn.getAttribute("data-select-date");
+            render();
+          });
+        });
+        var addDateBtn = document.getElementById("addDateBtn");
+        if (addDateBtn) {
+          addDateBtn.addEventListener("click", function () {
+            var nextDate = "2027-02-01";
+            if (state.data.readings.length) {
+              var last = state.data.readings[state.data.readings.length - 1].date;
+              var dt = new Date(last + "T00:00:00");
+              dt.setDate(dt.getDate() + 1);
+              nextDate = dt.toISOString().slice(0, 10);
+            }
+            state.data.readings.push({
+              date: nextDate,
+              dateLabel: formatDateLabel(nextDate),
+              book: "",
+              reference: "",
+              commentaryHeadline: "",
+              flow: [],
+              scripture: [{ id: "p1", number: 1, title: "", linkedCommentaryId: "c1", verses: [] }],
+              commentary: [{ id: "c1", number: 1, title: "", linkedScriptureId: "p1", paragraphs: [] }],
+              questions: [{ id: nextDate + "-q1", text: "" }, { id: nextDate + "-q2", text: "" }],
+              prayer: ""
+            });
+            state.selectedDate = nextDate;
+            state.dirty = true;
+            render();
+            showToast(nextDate + " 새 날짜를 추가했습니다.");
+          });
+        }
+        var saveBtn = document.getElementById("saveReadingBtn");
+        if (saveBtn) {
+          saveBtn.addEventListener("click", function () {
+            readEditorIntoSelected();
+            render();
+            showToast("이 날짜의 수정 사항을 임시 저장했습니다. 상단 [사이트에 바로 반영]을 눌러 배포하세요.");
+          });
+        }
+        var pvBtn = document.getElementById("previewReadingBtn");
+        if (pvBtn) {
+          pvBtn.addEventListener("click", function () {
+            readEditorIntoSelected();
+            var cur = getSelectedReading();
+            if (cur) openPreviewModal(cur);
+          });
+        }
+        var delBtn = document.getElementById("deleteReadingBtn");
+        if (delBtn) {
+          delBtn.addEventListener("click", function () {
+            var cur = getSelectedReading();
+            if (!cur) return;
+            state.data.readings = state.data.readings.filter(function (r) { return r.date !== cur.date; });
+            state.selectedDate = state.data.readings.length ? state.data.readings[0].date : null;
+            state.dirty = true;
+            render();
+            showToast(cur.date + " 원고를 삭제했습니다.");
+          });
+        }
+        var addScrBtn = document.getElementById("addScrBtn");
+        if (addScrBtn) {
+          addScrBtn.addEventListener("click", function () {
+            readEditorIntoSelected();
+            var cur = getSelectedReading();
+            cur.scripture.push({ id: "p" + (cur.scripture.length + 1), number: cur.scripture.length + 1, title: "", linkedCommentaryId: null, verses: [] });
+            render();
+          });
+        }
+        var addComBtn = document.getElementById("addComBtn");
+        if (addComBtn) {
+          addComBtn.addEventListener("click", function () {
+            readEditorIntoSelected();
+            var cur = getSelectedReading();
+            cur.commentary.push({ id: "c" + (cur.commentary.length + 1), number: cur.commentary.length + 1, title: "", linkedScriptureId: null, paragraphs: [] });
+            render();
+          });
+        }
+        document.querySelectorAll("[data-del-scr]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            readEditorIntoSelected();
+            var cur = getSelectedReading();
+            cur.scripture.splice(parseInt(b.getAttribute("data-del-scr"), 10), 1);
+            render();
+          });
+        });
+        document.querySelectorAll("[data-del-com]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            readEditorIntoSelected();
+            var cur = getSelectedReading();
+            cur.commentary.splice(parseInt(b.getAttribute("data-del-com"), 10), 1);
+            render();
+          });
+        });
+      } else if (state.activeTab === "import") {
+        var runBtn = document.getElementById("runImportBtn");
+        if (runBtn) {
+          runBtn.addEventListener("click", function () {
+            var year = parseInt(document.getElementById("impYear").value, 10) || 2027;
+            var defBook = (document.getElementById("impBook").value || "").trim();
+            var raw = document.getElementById("impText").value || "";
+            var parsed = parseBulkText(raw, year, defBook);
+            var resEl = document.getElementById("impResult");
+            if (!parsed.length) {
+              resEl.innerHTML = "<span style=\"color:#B5382A; font-weight:700;\">날짜 형식(예: 2월 1일 (월))을 찾지 못했습니다. 형식을 확인해 주세요.</span>";
+              return;
+            }
+            var map = {};
+            state.data.readings.forEach(function (r) { map[r.date] = r; });
+            parsed.forEach(function (r) { map[r.date] = r; });
+            state.data.readings = Object.keys(map).sort().map(function (k) { return map[k]; });
+            state.selectedDate = parsed[0].date;
+            state.dirty = true;
+            updateStatusStrip();
+            resEl.innerHTML = "<span style=\"color:#245B38; font-weight:800;\">✅ 총 " + parsed.length + "일(" + parsed[0].date + " ~ " + parsed[parsed.length - 1].date + ") 원고를 추가했습니다. [날짜별 편집]에서 확인 후 반영해 주세요.</span>";
+            showToast(parsed.length + "일 원고를 분석해 추가했습니다.");
+          });
+        }
+      } else if (state.activeTab === "overview") {
+        document.querySelectorAll("[data-sel-ov]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            state.selectedOverviewIdx = parseInt(b.getAttribute("data-sel-ov"), 10);
+            render();
+          });
+        });
+        var addOvBtn = document.getElementById("addOvBtn");
+        if (addOvBtn) {
+          addOvBtn.addEventListener("click", function () {
+            state.data.overviews.push({
+              title: "새 성경 개관",
+              sections: [
+                { heading: "1. 성경 소개", items: [] },
+                { heading: "2. 핵심 주제", items: [] },
+                { heading: "3. 묵상 흐름 한눈에 보기", items: [] },
+                { heading: "4. 묵상 길잡이", items: [] }
+              ]
+            });
+            state.selectedOverviewIdx = state.data.overviews.length - 1;
+            state.dirty = true;
+            render();
+          });
+        }
+        var saveOvBtn = document.getElementById("saveOvBtn");
+        if (saveOvBtn) {
+          saveOvBtn.addEventListener("click", function () {
+            var ov = state.data.overviews[state.selectedOverviewIdx];
+            if (!ov) return;
+            ov.title = (document.getElementById("ovTitle").value || "").trim();
+            var secs = [];
+            document.querySelectorAll("[data-ov-sec]").forEach(function (node) {
+              var heading = (node.querySelector(".ov-sec-head").value || "").trim();
+              var raw = (node.querySelector(".ov-sec-body").value || "").split("\n");
+              var items = [];
+              raw.forEach(function (line) {
+                var t = line.trim();
+                if (!t) return;
+                if (t.indexOf("- ") === 0) items.push({ type: "bullet", text: t.slice(2).trim() });
+                else if (t.indexOf("## ") === 0) items.push({ type: "subhead", text: t.slice(3).trim() });
+                else items.push({ type: "para", text: t });
+              });
+              secs.push({ heading: heading, items: items });
+            });
+            ov.sections = secs;
+            state.dirty = true;
+            render();
+            showToast("개관 수정 사항을 저장했습니다.");
+          });
+        }
+        var delOvBtn = document.getElementById("delOvBtn");
+        if (delOvBtn) {
+          delOvBtn.addEventListener("click", function () {
+            state.data.overviews.splice(state.selectedOverviewIdx, 1);
+            state.selectedOverviewIdx = 0;
+            state.dirty = true;
+            render();
+            showToast("개관을 삭제했습니다.");
+          });
+        }
+      } else if (state.activeTab === "publish") {
+        var lockBtn = document.getElementById("toggleLockBtn");
+        if (lockBtn) {
+          lockBtn.addEventListener("click", function () {
+            state.data.settings.lockFutureDates = !(state.data.settings.lockFutureDates !== false);
+            state.dirty = true;
+            render();
+            showToast(state.data.settings.lockFutureDates ? "미래 날짜 잠금을 켰습니다." : "미래 날짜 잠금을 껐습니다.");
+          });
+        }
+        var pubBtn = document.getElementById("publishNowBtn");
+        if (pubBtn) pubBtn.addEventListener("click", publishToGitHub);
+        var dlBtn = document.getElementById("downloadJsonBtn");
+        if (dlBtn) dlBtn.addEventListener("click", downloadReadingsJson);
+        var upInput = document.getElementById("uploadJsonInput");
+        if (upInput) {
+          upInput.addEventListener("change", function (e) {
+            var file = e.target.files && e.target.files[0];
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function () {
+              try {
+                state.data = ensureDataShape(JSON.parse(reader.result));
+                state.selectedDate = state.data.readings.length ? state.data.readings[0].date : null;
+                state.dirty = true;
+                render();
+                showToast("JSON 파일을 불러왔습니다.");
+              } catch (err) {
+                showToast("올바른 JSON 파일이 아닙니다.");
+              }
+            };
+            reader.readAsText(file, "utf-8");
+          });
+        }
+      }
+    }
+
+    function render() {
+      updateStatusStrip();
+      document.querySelectorAll(".nav-tab").forEach(function (t) {
+        if (t.getAttribute("data-tab") === state.activeTab) t.classList.add("active");
+        else t.classList.remove("active");
+      });
+      var box = document.getElementById("tabContent");
+      if (!box || !state.data) return;
+      if (state.activeTab === "editor") box.innerHTML = renderEditorTab();
+      else if (state.activeTab === "import") box.innerHTML = renderImportTab();
+      else if (state.activeTab === "overview") box.innerHTML = renderOverviewTab();
+      else box.innerHTML = renderPublishTab();
+      bindTabEvents();
+    }
+
+    async function init() {
+
+      // PWA 설치 배너 및 서비스 워커 등록 (페이지 로드 즉시 실행)
+      var deferredPrompt = null;
+      var isAdminPwa = (window.location.search || "").indexOf("source=pwa") >= 0 &&
+        ((window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true);
+      var ua = navigator.userAgent || "";
+      var isIOS = /iPhone|iPad|iPod/i.test(ua);
+      var isKakao = /KAKAOTALK/i.test(ua);
+      var banner = document.getElementById("adminInstallBanner");
+      var installBtn = document.getElementById("adminInstallBtn");
+      var installSub = document.getElementById("adminInstallSub");
+      var installModal = document.getElementById("adminInstallModal");
+      var installSteps = document.getElementById("adminInstallSteps");
+
+      if (!isAdminPwa && banner) {
+        banner.classList.add("visible");
+        if (isKakao && installSub && installBtn) {
+          installSub.textContent = "카카오톡에서는 외부 브라우저로 열어야 관리자 앱 설치가 됩니다";
+          installBtn.textContent = "외부 브라우저로 열기";
+        }
+      }
+
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (banner && !isAdminPwa) banner.classList.add("visible");
+      });
+
+      window.addEventListener("appinstalled", function () {
+        deferredPrompt = null;
+        if (banner) banner.classList.remove("visible");
+        showToast("암미Q.T 관리자 앱이 홈 화면에 설치되었습니다!");
+      });
+
+      if (installBtn) {
+        installBtn.addEventListener("click", function () {
+          if (isKakao) {
+            window.location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(window.location.href);
+            return;
+          }
+          if (deferredPrompt) {
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then(function () { deferredPrompt = null; });
+            return;
+          }
+          if (installSteps && installModal) {
+            installSteps.innerHTML = isIOS
+              ? "<p><strong>1단계:</strong> Safari 하단의 <strong>공유 버튼(□↑)</strong>을 누르세요.</p><p><strong>2단계:</strong> <strong>홈 화면에 추가</strong> → 오른쪽 위 <strong>추가</strong>를 누르면 <strong>암미Q.T관리</strong> 앱 아이콘이 생성됩니다.</p>"
+              : "<p><strong>1단계:</strong> Chrome 오른쪽 위 메뉴(<strong>⋮</strong>)를 누르세요.</p><p><strong>2단계:</strong> <strong>홈 화면에 추가</strong> → <strong>설치</strong>(또는 <strong>바로가기 만들기</strong>)를 누르면 <strong>암미Q.T관리</strong> 아이콘이 생깁니다.</p>";
+            installModal.classList.add("open");
+          }
+        });
+      }
+      var closeBanner = document.getElementById("adminInstallClose");
+      if (closeBanner) closeBanner.addEventListener("click", function () { banner.classList.remove("visible"); });
+      var closeModal = document.getElementById("closeAdminInstallModal");
+      if (closeModal) closeModal.addEventListener("click", function () { installModal.classList.remove("open"); });
+      if (installModal) installModal.addEventListener("click", function (e) { if (e.target === installModal) installModal.classList.remove("open"); });
+
+      if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "localhost")) {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      }
+
+      document.querySelectorAll(".nav-tab").forEach(function (t) {
+        t.addEventListener("click", function () {
+          state.activeTab = t.getAttribute("data-tab");
+          render();
+        });
+      });
+      document.getElementById("topDownloadBtn").addEventListener("click", downloadReadingsJson);
+      document.getElementById("topPublishBtn").addEventListener("click", function () {
+        if (state.activeTab === "editor") readEditorIntoSelected();
+        state.activeTab = "publish";
+        render();
+        var tok = lsGet("ammi_admin_gh_token");
+        if (tok) publishToGitHub();
+        else showToast("GitHub 토큰을 입력한 뒤 [지금 사이트에 바로 반영하기]를 눌러 주세요.");
+      });
+      document.getElementById("closePreviewBtn").addEventListener("click", function () {
+        document.getElementById("previewModal").classList.remove("open");
+      });
+      document.getElementById("previewModal").addEventListener("click", function (e) {
+        if (e.target.id === "previewModal") e.target.classList.remove("open");
+      });
+
+      try {
+        if (window.EMBEDDED_ADMIN_DATA) {
+          state.data = ensureDataShape(window.EMBEDDED_ADMIN_DATA);
+        } else {
+          var res = await fetch("./readings.json", { cache: "no-cache" });
+          if (!res.ok) throw new Error("load failed");
+          state.data = ensureDataShape(await res.json());
+        }
+        render();
+      } catch (err) {
+        state.data = ensureDataShape({});
+        render();
+        showToast("기존 원고를 불러오지 못해 빈 상태로 시작합니다.");
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", init);
+  })();
+  </script>
+</body>
+</html>

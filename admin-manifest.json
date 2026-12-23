@@ -1,9 +1,10 @@
 {
+  "id": "/sangam-qt/admin.html",
   "name": "암미Q.T 관리자",
   "short_name": "암미Q.T관리",
   "description": "상암교회 암미Q.T 원고 편집·공개 설정 관리자 앱",
-  "start_url": "./admin.html",
-  "scope": "./",
+  "start_url": "./admin.html?source=pwa",
+  "scope": "./admin.html",
   "display": "standalone",
   "background_color": "#F7F5F0",
   "theme_color": "#2F4F42",
