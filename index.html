@@ -26,7 +26,14 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./favicon.png">
+<meta name="theme-color" content="#eef6f9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="상암 QT">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
 
@@ -2188,6 +2195,57 @@ window.QT_CONFIG = {
   document.addEventListener("DOMContentLoaded", init);
 })();
 
+</script>
+  <div id="pwa-banner" style="display:none; position:fixed; left:16px; right:16px; bottom:16px; z-index:9999; background:#1f3a47; color:#ffffff; padding:16px; border-radius:16px; box-shadow:0 10px 28px rgba(0,0,0,0.22); font-family:-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-size:14px; line-height:1.5;">
+  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <img src="./icon-192.png" alt="상암 QT" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; background:#eef6f9;">
+      <div id="pwa-text"></div>
+    </div>
+    <button id="pwa-close" aria-label="닫기" style="background:none; border:none; color:#cbd5e1; font-size:18px; cursor:pointer; padding:2px 4px;">✕</button>
+  </div>
+  <button id="pwa-install-btn" style="display:none; margin-top:12px; width:100%; padding:11px; border:none; border-radius:10px; background:#f4a236; color:#1f2937; font-weight:700; font-size:14px; cursor:pointer;">
+    앱으로 바로 설치하기
+  </button>
+</div>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js');
+  }
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  const ua = navigator.userAgent;
+  const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+  const isInApp = /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line/i.test(ua);
+  const banner = document.getElementById('pwa-banner');
+  const textEl = document.getElementById('pwa-text');
+  const installBtn = document.getElementById('pwa-install-btn');
+  const closeBtn = document.getElementById('pwa-close');
+  closeBtn.addEventListener('click', () => { banner.style.display = 'none'; });
+  if (!isStandalone) {
+    if (isInApp) {
+      textEl.innerHTML = '<b>앱으로 설치하려면 외부 브라우저로 열어주세요</b><br>우측 메뉴에서 <b>Safari / Chrome으로 열기</b>를 눌러주세요.';
+      banner.style.display = 'block';
+    } else if (isIOS) {
+      textEl.innerHTML = '<b>아이폰 홈 화면에 앱으로 추가하기</b><br>하단 <b>공유 버튼(□↑)</b> → <b>"홈 화면에 추가"</b>를 눌러주세요.';
+      banner.style.display = 'block';
+    } else {
+      let deferredPrompt;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        textEl.innerHTML = '<b>상암 QT 앱으로 설치하기</b><br>홈 화면에서 바로 열 수 있습니다.';
+        installBtn.style.display = 'block';
+        banner.style.display = 'block';
+      });
+      installBtn.addEventListener('click', async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        banner.style.display = 'none';
+      });
+    }
+  }
 </script>
 </body>
 </html>
