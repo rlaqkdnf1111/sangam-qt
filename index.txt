@@ -1,0 +1,3566 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>암미Q.T</title>
+  <meta name="description" content="매일 말씀과 해설, 질문으로 주님과 동행하는 암미Q.T입니다." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#2F4F42" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="암미Q.T" />
+
+  <!-- Open Graph & Twitter Card (배포 후 실제 절대 주소로 변경 권장) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="암미Q.T" />
+  <meta property="og:description" content="오늘의 성경 본문과 해설, 묵상 질문으로 하루를 시작하세요." />
+  <meta property="og:image" content="https://rlaqkdnf1111.github.io/sangam-qt/og-image.jpg" />
+  <meta property="og:url" content="https://rlaqkdnf1111.github.io/sangam-qt/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="암미Q.T" />
+  <meta name="twitter:description" content="오늘의 성경 본문과 해설, 묵상 질문으로 하루를 시작하세요." />
+  <meta name="twitter:image" content="https://rlaqkdnf1111.github.io/sangam-qt/og-image.jpg" />
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+/* 상암교회 오늘의 말씀 묵상 - Warm Editorial Devotional Stylesheet */
+
+:root {
+  --bg: #FAF8F4;
+  --surface: #FFFFFF;
+  --surface-soft: #F4EFE6;
+  --border: #E8E1D5;
+  --border-strong: #D8CEBD;
+
+  --text: #1F2421;
+  --text-secondary: #515A54;
+  --text-muted: #7C847E;
+
+  --brand: #2F4F42;
+  --brand-hover: #243F34;
+  --brand-soft: #EBF2EE;
+  --accent: #C59B47;
+  --accent-soft: #FAF2DF;
+
+  /* 읽기 화면 4대 섹션 전용 팔레트 (가이드 색상 준수 + 고급 틴트) */
+  --flow-bg: #F1F8EE;
+  --flow-border: #D4E8CD;
+  --flow-accent: #366D3E;
+  --flow-badge: #E0F1DA;
+
+  --scripture-bg: #EEF6FC;
+  --scripture-border: #CCE2F4;
+  --scripture-accent: #24618D;
+  --scripture-badge: #DCECF9;
+
+  --commentary-bg: #FDF8EC;
+  --commentary-border: #EFE0BA;
+  --commentary-accent: #8F601A;
+  --commentary-badge: #F7EBCC;
+
+  --question-bg: #F5F1FB;
+  --question-border: #DFD2F2;
+  --question-accent: #634492;
+  --question-badge: #EAE0F9;
+
+  --prayer-bg: #F9F5EE;
+  --prayer-border: #E8DCC7;
+
+  --shadow-sm: 0 2px 8px rgba(31, 36, 33, 0.04);
+  --shadow-md: 0 8px 28px rgba(31, 36, 33, 0.07);
+  --shadow-lg: 0 18px 46px rgba(31, 36, 33, 0.12);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+
+  --font-sans: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-serif: "Noto Serif KR", "Batang", Georgia, serif;
+
+  --reading-size: 16.5px;
+  --reading-lh: 1.9;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.font-sm { --reading-size: 15px; --reading-lh: 1.82; }
+body.font-md { --reading-size: 16.5px; --reading-lh: 1.9; }
+body.font-lg { --reading-size: 18.5px; --reading-lh: 1.96; }
+
+body.reading-serif .reading-body-text {
+  font-family: var(--font-serif);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, textarea {
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Top Glass Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(250, 248, 244, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(232, 225, 213, 0.8);
+}
+
+.header-inner {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  padding: 4px 6px 4px 0;
+  cursor: pointer;
+  color: var(--text);
+  text-align: left;
+  min-width: 0;
+}
+
+.brand-emblem {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(47, 79, 66, 0.14);
+}
+
+.brand-text-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand-church {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--brand);
+  line-height: 1.15;
+}
+
+.brand-title {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.user-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 36px;
+  transition: all 0.18s ease;
+}
+
+.user-pill-btn:hover {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.user-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand);
+  flex-shrink: 0;
+}
+
+.demo-ribbon {
+  background: #F4EFE4;
+  border-bottom: 1px solid var(--border);
+  color: #6B572E;
+  font-size: 12.5px;
+  text-align: center;
+  padding: 7px 16px;
+  display: none;
+}
+
+.demo-ribbon.visible {
+  display: block;
+}
+
+/* Main Layout */
+.main-container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 22px 18px 68px;
+}
+
+/* Hero Card on Home */
+.hero-card {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: var(--brand);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-lg);
+  margin-bottom: 18px;
+}
+
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.34;
+  transform: scale(1.02);
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(155deg, rgba(28, 49, 40, 0.88) 0%, rgba(47, 79, 66, 0.78) 52%, rgba(28, 42, 35, 0.92) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 28px 24px 26px;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 14px;
+}
+
+.hero-date {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.84);
+  margin: 0 0 6px;
+  font-weight: 500;
+}
+
+.hero-reference {
+  font-size: clamp(24px, 5vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0 0 10px;
+  line-height: 1.25;
+}
+
+.hero-headline {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0 0 22px;
+  line-height: 1.6;
+  max-width: 560px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 14px;
+  border: none;
+  background: #FFFFFF;
+  color: var(--brand);
+  font-size: 15.5px;
+  font-weight: 800;
+  cursor: pointer;
+  min-height: 48px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.btn-primary:hover {
+  background: #F6F2E9;
+  transform: translateY(-1px);
+}
+
+.btn-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 14px;
+  border: none;
+  background: var(--brand);
+  color: #FFFFFF;
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 48px;
+  transition: all 0.18s ease;
+}
+
+.btn-brand:hover:not(:disabled) {
+  background: var(--brand-hover);
+  transform: translateY(-1px);
+}
+
+.btn-brand:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-ghost-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 48px;
+  transition: background 0.16s ease;
+}
+
+.btn-ghost-light:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 42px;
+  transition: all 0.16s ease;
+}
+
+.btn-outline:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+  background: var(--brand-soft);
+}
+
+/* Home Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 16px;
+}
+
+.count-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, #FFFFFF 0%, #F4F8F5 100%);
+  border-color: #D5E3DA;
+}
+
+.count-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.count-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.count-label {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.count-value {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--brand);
+  letter-spacing: -0.02em;
+}
+
+.count-sub {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* Install Guide & Privacy Notice */
+.card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.card-title {
+  font-size: 16.5px;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.install-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.install-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.install-box strong {
+  display: block;
+  font-size: 14px;
+  color: var(--brand);
+  margin-bottom: 4px;
+}
+
+.install-box p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.kakao-tip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: #FFF9E6;
+  border: 1px solid #F2E2B1;
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 13.5px;
+  color: #5E4A16;
+}
+
+.privacy-callout {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--brand);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+}
+
+.privacy-callout-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--brand);
+  margin: 0 0 6px;
+}
+
+.privacy-callout p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.overview-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.overview-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border-radius: 12px;
+  border: 1px solid #D5E2DA;
+  background: #FFFFFF;
+  color: var(--brand);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.overview-btn:hover {
+  background: var(--brand);
+  color: #FFFFFF;
+}
+
+/* Date Archive Section */
+.archive-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.filter-tabs {
+  display: inline-flex;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.filter-tab {
+  border: none;
+  background: transparent;
+  padding: 7px 13px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.filter-tab.active {
+  background: var(--brand);
+  color: #FFFFFF;
+}
+
+.month-heading {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+  margin: 6px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.date-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 10px;
+}
+
+.date-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.16s ease;
+  position: relative;
+}
+
+.date-item:hover {
+  border-color: var(--brand);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.date-item.is-today {
+  border-color: var(--brand);
+  background: #F4F9F6;
+}
+
+.date-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.date-item-day {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.date-item-badges {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.badge-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.badge-today {
+  background: var(--brand);
+  color: #FFFFFF;
+}
+
+.badge-done {
+  background: #E0F1DA;
+  color: #2E6A36;
+}
+
+.badge-note {
+  background: var(--question-badge);
+  color: var(--question-accent);
+}
+
+.date-item-ref {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.date-item-hl {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ==================== READING VIEW ==================== */
+.reading-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.back-home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 38px;
+}
+
+.back-home-btn:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.typo-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px;
+}
+
+.typo-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  min-height: 32px;
+}
+
+.typo-btn.active {
+  background: var(--brand);
+  color: #FFFFFF;
+}
+
+.reading-header-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 26px 24px 22px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.reading-date-label {
+  display: inline-block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--brand);
+  background: var(--brand-soft);
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+/* 가이드 필수: 굵은 고딕체 성경 범위 */
+.reading-ref-title {
+  font-family: var(--font-sans);
+  font-size: clamp(24px, 5.2vw, 32px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin: 0 0 8px;
+  line-height: 1.25;
+}
+
+.reading-theme-quote {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin: 0 0 18px;
+  font-weight: 500;
+}
+
+.day-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.day-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 38px;
+}
+
+.day-nav-btn:hover:not(:disabled) {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.day-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* 4대 섹션 공통 스타일 */
+.qt-section {
+  border-radius: var(--radius-lg);
+  padding: 22px 22px 24px;
+  margin-bottom: 18px;
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-sm);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  padding: 6px 13px;
+  border-radius: 999px;
+}
+
+.section-hint {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+/* 1. 말씀의 흐름 (연두) */
+.section-flow {
+  background: var(--flow-bg);
+  border-color: var(--flow-border);
+}
+
+.section-flow .section-badge {
+  background: var(--flow-badge);
+  color: var(--flow-accent);
+}
+
+.flow-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.flow-list li {
+  position: relative;
+  padding-left: 20px;
+  font-size: calc(var(--reading-size) - 0.5px);
+  line-height: 1.75;
+  color: #243627;
+}
+
+.flow-list li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 11px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--flow-accent);
+}
+
+/* 2. 본문 (하늘색) */
+.section-scripture {
+  background: var(--scripture-bg);
+  border-color: var(--scripture-border);
+}
+
+.section-scripture .section-badge {
+  background: var(--scripture-badge);
+  color: var(--scripture-accent);
+}
+
+/* 3. 해설 (크림색) */
+.section-commentary {
+  background: var(--commentary-bg);
+  border-color: var(--commentary-border);
+}
+
+.section-commentary .section-badge {
+  background: var(--commentary-badge);
+  color: var(--commentary-accent);
+}
+
+.commentary-headline {
+  font-size: 18px;
+  font-weight: 800;
+  color: #5C3D0E;
+  margin: 0 0 18px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.72);
+  border-left: 4px solid var(--commentary-accent);
+  border-radius: 10px;
+  line-height: 1.5;
+}
+
+/* 단락 블록 및 소제목 왕복 버튼 */
+.passage-block {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(31, 36, 33, 0.07);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  scroll-margin-top: 84px;
+  transition: box-shadow 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+}
+
+.passage-block:last-child {
+  margin-bottom: 0;
+}
+
+.passage-block.jump-highlight {
+  box-shadow: 0 0 0 3px rgba(47, 79, 66, 0.28);
+  background: #FFFFFF;
+}
+
+.subhead-jump-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 6px 8px;
+  margin: -6px -8px 10px;
+  width: calc(100% + 16px);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.section-scripture .subhead-jump-btn:hover {
+  background: rgba(36, 97, 141, 0.09);
+}
+
+.section-commentary .subhead-jump-btn:hover {
+  background: rgba(143, 96, 26, 0.09);
+}
+
+.subhead-static {
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0 0 10px;
+  color: var(--text);
+}
+
+.subhead-title-text {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.jump-pill {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.section-scripture .jump-pill {
+  background: var(--scripture-badge);
+  color: var(--scripture-accent);
+}
+
+.section-commentary .jump-pill {
+  background: var(--commentary-badge);
+  color: var(--commentary-accent);
+}
+
+.verse-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.verse-row {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  font-size: var(--reading-size);
+  line-height: var(--reading-lh);
+  color: #1E2832;
+}
+
+.verse-num {
+  flex-shrink: 0;
+  min-width: 24px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--scripture-accent);
+  text-align: right;
+  user-select: none;
+}
+
+.commentary-para {
+  margin: 0 0 12px;
+  font-size: var(--reading-size);
+  line-height: var(--reading-lh);
+  color: #2E261B;
+}
+
+.commentary-para:last-child {
+  margin-bottom: 0;
+}
+
+/* 4. 질문 (연보라) */
+.section-question {
+  background: var(--question-bg);
+  border-color: var(--question-border);
+}
+
+.section-question .section-badge {
+  background: var(--question-badge);
+  color: var(--question-accent);
+}
+
+.question-privacy-box {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid var(--question-border);
+  border-left: 4px solid var(--question-accent);
+  border-radius: 12px;
+  padding: 13px 15px;
+  margin-bottom: 18px;
+  font-size: 13.5px;
+  color: #3E2F59;
+  line-height: 1.6;
+}
+
+.question-privacy-box strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--question-accent);
+}
+
+.question-item {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(99, 68, 146, 0.14);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+
+.question-item:last-of-type {
+  margin-bottom: 12px;
+}
+
+.question-label {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #2A203B;
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+/* 가이드 필수: 입력 글씨 16px 이상 */
+.question-textarea {
+  width: 100%;
+  min-height: 112px;
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1.5px solid #D9CEF0;
+  background: #FFFFFF;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.65;
+  resize: vertical;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.question-textarea:focus {
+  outline: none;
+  border-color: var(--question-accent);
+  box-shadow: 0 0 0 3px rgba(99, 68, 146, 0.14);
+}
+
+.question-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.save-status {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--question-accent);
+}
+
+.browser-storage-note {
+  font-size: 12.5px;
+  color: #5C4E75;
+  line-height: 1.55;
+  margin: 0;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 10px;
+}
+
+/* 기도 섹션 */
+.section-prayer {
+  background: var(--prayer-bg);
+  border: 1px solid var(--prayer-border);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  margin-bottom: 18px;
+}
+
+.prayer-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--accent);
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.prayer-text {
+  margin: 0;
+  font-size: var(--reading-size);
+  line-height: var(--reading-lh);
+  color: #362E22;
+}
+
+/* 큐티 완료 섹션 */
+.completion-card {
+  background: linear-gradient(155deg, #FFFFFF 0%, #EEF5F1 100%);
+  border: 1.5px solid #C8DDD1;
+  border-radius: var(--radius-xl);
+  padding: 26px 22px;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+
+.completion-guide {
+  font-size: 14.5px;
+  color: var(--text-secondary);
+  margin: 0 auto 14px;
+  max-width: 520px;
+  line-height: 1.65;
+}
+
+.completion-name-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--brand);
+  margin-bottom: 16px;
+}
+
+.completion-past-note {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin: 0 0 14px;
+}
+
+.completion-submit-btn {
+  width: 100%;
+  max-width: 340px;
+  min-height: 54px;
+  font-size: 16.5px;
+  font-weight: 800;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(47, 79, 66, 0.22);
+}
+
+.completion-feedback {
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 22px;
+}
+
+.completion-feedback.success { color: #246A34; }
+.completion-feedback.error { color: #B5382A; }
+
+/* Modals */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 26, 22, 0.56);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-dialog {
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  width: 100%;
+  max-width: 480px;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 26px 24px 24px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+}
+
+.modal-dialog.wide {
+  max-width: 660px;
+}
+
+.modal-title {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0 0 8px;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.modal-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0 0 18px;
+  line-height: 1.6;
+}
+
+.name-input {
+  width: 100%;
+  padding: 13px 15px;
+  font-size: 16px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  margin-bottom: 14px;
+}
+
+.name-input:focus {
+  outline: none;
+  border-color: var(--brand);
+  background: #FFFFFF;
+}
+
+.privacy-table-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 15px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+  line-height: 1.6;
+}
+
+.privacy-table-box strong {
+  color: var(--text);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.overview-body h4 {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--brand);
+  margin: 18px 0 8px;
+}
+
+.overview-body p {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--text-secondary);
+  margin: 0 0 10px;
+}
+
+.overview-body ul {
+  margin: 0 0 12px;
+  padding-left: 18px;
+}
+
+.overview-body li {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.overview-subhead {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 12px 0 4px;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(20px);
+  background: #1F2421;
+  color: #FFFFFF;
+  padding: 11px 18px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.22s ease;
+  z-index: 200;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Footer */
+.site-footer {
+  text-align: center;
+  padding: 24px 18px 40px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  border-top: 1px solid var(--border);
+  margin-top: 28px;
+}
+
+@media (max-width: 560px) {
+  .hero-content {
+    padding: 22px 18px 20px;
+  }
+  .card, .qt-section, .reading-header-card {
+    padding: 18px 16px;
+  }
+  .passage-block {
+    padding: 14px 14px;
+  }
+  .date-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* 상단 1탭 앱 설치 배너 */
+.install-banner {
+  background: linear-gradient(135deg, #243F34 0%, #2F4F42 100%);
+  color: #FFFFFF;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  display: none;
+}
+.install-banner.visible { display: block; }
+.install-banner-inner {
+  max-width: 780px; margin: 0 auto; padding: 11px 18px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.install-banner-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.install-banner-title { font-size: 14px; font-weight: 800; letter-spacing: -0.01em; }
+.install-banner-sub { font-size: 12px; color: rgba(255, 255, 255, 0.82); }
+.install-banner-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.btn-install-now {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 9px 16px; border-radius: 999px; border: none;
+  background: #FFFFFF; color: #243F34; font-size: 13.5px; font-weight: 800;
+  cursor: pointer; min-height: 38px; box-shadow: 0 3px 10px rgba(0,0,0,0.16);
+}
+.btn-install-now:hover { background: #F4EFE4; }
+.btn-install-dismiss {
+  background: transparent; border: 1px solid rgba(255,255,255,0.3);
+  color: rgba(255,255,255,0.85); border-radius: 999px; width: 32px; height: 32px;
+  font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+}
+.install-step-list { display: flex; flex-direction: column; gap: 10px; margin: 14px 0 18px; }
+.install-step-card {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 14px;
+  padding: 13px 15px; font-size: 14px; line-height: 1.6; color: var(--text);
+}
+.install-step-card strong { color: var(--brand); display: block; margin-bottom: 2px; }
+
+/* ==================== 하루 큐티 내부 책장 넘김 UI ==================== */
+.day-compact-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-sm);
+}
+.day-compact-center {
+  text-align: center;
+  min-width: 0;
+  flex: 1;
+}
+.day-compact-date {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--brand);
+}
+.day-compact-ref {
+  font-size: 15.5px;
+  font-weight: 900;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.day-mini-nav {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 34px;
+  flex-shrink: 0;
+}
+.day-mini-nav:hover:not(:disabled) { border-color: var(--brand); color: var(--brand); }
+.day-mini-nav:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* 책 챕터 탭 (1.흐름 2.본문 3.해설 4.질문 5.기도) */
+.book-chapter-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.chapter-tab {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  border-radius: 12px;
+  padding: 8px 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.16s ease;
+  min-height: 40px;
+}
+.chapter-tab:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+.chapter-tab.active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(47, 79, 66, 0.22);
+}
+
+.book-stage {
+  perspective: 1800px;
+  position: relative;
+}
+.book-page-sheet {
+  background: linear-gradient(180deg, #FFFDF9 0%, #FCF9F2 100%);
+  border: 1px solid #E4DAC8;
+  border-radius: 6px 22px 22px 6px;
+  padding: 24px 22px 26px;
+  min-height: 440px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  transform-origin: left center;
+  box-shadow:
+    -6px 0 0 -2px #EFE7D8,
+    -10px 0 0 -4px #E5DAC6,
+    6px 0 0 -2px #F2ECE0,
+    10px 0 0 -4px #E6DDCC,
+    0 14px 36px rgba(42, 36, 26, 0.09);
+  will-change: transform, opacity;
+}
+.book-page-sheet::before {
+  content: "";
+  position: absolute; top: 0; bottom: 0; left: 0; width: 18px;
+  border-radius: 6px 0 0 6px;
+  background: linear-gradient(90deg, rgba(84, 68, 44, 0.11) 0%, rgba(84, 68, 44, 0.03) 55%, transparent 100%);
+  pointer-events: none;
+}
+.book-page-body {
+  flex: 1;
+}
+.book-page-body .qt-section,
+.book-page-body .section-prayer {
+  margin-bottom: 0;
+}
+.book-corner-flip {
+  position: absolute; right: 0; bottom: 0; width: 46px; height: 46px; border: none;
+  background: linear-gradient(135deg, transparent 48%, rgba(47, 79, 66, 0.16) 50%, #EFE7D8 52%, #FAF6EE 100%);
+  border-radius: 12px 0 20px 0; cursor: pointer;
+  transition: width 0.2s ease, height 0.2s ease; padding: 0;
+}
+.book-corner-flip:hover { width: 58px; height: 58px; }
+.book-corner-flip:disabled { display: none; }
+
+.book-swipe-hint {
+  text-align: center; font-size: 12px; color: var(--text-muted); margin: 0 0 10px;
+}
+.book-bottom-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-top: 22px; padding-top: 16px; border-top: 1px dashed #DDD3C1;
+}
+.book-page-num {
+  font-size: 13px; font-weight: 800; color: var(--brand); background: var(--brand-soft);
+  padding: 5px 12px; border-radius: 999px; white-space: nowrap;
+}
+.book-page-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border-strong);
+  background: #FFFFFF; color: var(--text); font-size: 13.5px; font-weight: 700;
+  cursor: pointer; min-height: 42px; transition: all 0.15s ease;
+}
+.book-page-btn.primary {
+  background: var(--brand); border-color: var(--brand); color: #FFFFFF;
+}
+.book-page-btn.primary:hover:not(:disabled) { background: var(--brand-hover); }
+.book-page-btn:hover:not(:disabled):not(.primary) { border-color: var(--brand); color: var(--brand); }
+.book-page-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.day-finish-box {
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 14px;
+  background: #F4F8F5;
+  border: 1px solid #D5E3DA;
+  text-align: center;
+}
+.day-finish-box p {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+.day-finish-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@keyframes pageTurnOutNext {
+  0% { transform: rotateY(0deg) translateX(0); opacity: 1; }
+  100% { transform: rotateY(-26deg) translateX(-36px); opacity: 0; }
+}
+@keyframes pageTurnInNext {
+  0% { transform: rotateY(20deg) translateX(38px); opacity: 0; }
+  100% { transform: rotateY(0deg) translateX(0); opacity: 1; }
+}
+@keyframes pageTurnOutPrev {
+  0% { transform: rotateY(0deg) translateX(0); opacity: 1; }
+  100% { transform: rotateY(26deg) translateX(36px); opacity: 0; }
+}
+@keyframes pageTurnInPrev {
+  0% { transform: rotateY(-20deg) translateX(-38px); opacity: 0; }
+  100% { transform: rotateY(0deg) translateX(0); opacity: 1; }
+}
+.book-page-sheet.flip-out-next { animation: pageTurnOutNext 0.21s cubic-bezier(0.4, 0, 1, 1) forwards; }
+.book-page-sheet.flip-in-next { animation: pageTurnInNext 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.book-page-sheet.flip-out-prev { animation: pageTurnOutPrev 0.21s cubic-bezier(0.4, 0, 1, 1) forwards; }
+.book-page-sheet.flip-in-prev { animation: pageTurnInPrev 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@media (max-width: 560px) {
+  .book-page-sheet { padding: 18px 14px 22px; min-height: 390px; border-radius: 4px 18px 18px 4px; }
+  .chapter-tab { font-size: 11.5px; padding: 7px 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book-page-sheet.flip-out-next, .book-page-sheet.flip-in-next,
+  .book-page-sheet.flip-out-prev, .book-page-sheet.flip-in-prev { animation: none; }
+}
+
+
+/* ==================== 가독성 대폭 개선 패치 ==================== */
+body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  letter-spacing: -0.015em;
+  color: #181D1A;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.font-sm { --reading-size: 16px; --reading-lh: 1.88; }
+body.font-md { --reading-size: 17.5px; --reading-lh: 1.96; }
+body.font-lg { --reading-size: 20px; --reading-lh: 2.04; }
+
+.reading-body-text {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  letter-spacing: -0.012em;
+  color: #181D1A;
+}
+
+body.reading-serif .reading-body-text {
+  letter-spacing: -0.005em;
+}
+
+/* 홈 화면 가독성 개선 */
+.hero-headline,
+.date-item-ref,
+.date-item-hl,
+.privacy-callout p,
+.install-box p {
+  word-break: keep-all;
+}
+
+.date-item {
+  padding: 16px 18px;
+  gap: 6px;
+}
+
+.date-item-ref {
+  font-size: 16px;
+  line-height: 1.38;
+}
+
+.date-item-hl {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #4A544E;
+}
+
+/* 읽기 화면 상단 바 정돈 */
+.reading-toolbar {
+  margin-bottom: 12px;
+}
+
+.day-compact-bar {
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+}
+
+.day-compact-date {
+  font-size: 12.5px;
+  margin-bottom: 2px;
+}
+
+.day-compact-ref {
+  font-size: 16px;
+  color: #181D1A;
+}
+
+/* 5쪽 챕터 탭 가독성 강화 */
+.book-chapter-tabs {
+  gap: 5px;
+  margin-bottom: 14px;
+}
+
+.chapter-tab {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 9px 4px;
+  min-height: 42px;
+  color: #46504A;
+  border-color: #E2DACB;
+}
+
+/* 책 페이지 시트: 3중 박스 제거 & 여유로운 여백 */
+.book-page-sheet {
+  background: #FFFFFF;
+  border: 1px solid #E3DAC9;
+  border-top: 4px solid var(--brand);
+  border-radius: 8px 20px 20px 8px;
+  padding: 26px 26px 24px;
+  min-height: 440px;
+  box-shadow:
+    -4px 0 0 -1px #EFE8DA,
+    4px 0 0 -1px #F3EDE1,
+    0 10px 30px rgba(32, 28, 20, 0.07);
+}
+
+.book-page-sheet::before {
+  width: 10px;
+  background: linear-gradient(90deg, rgba(84, 68, 44, 0.07) 0%, transparent 100%);
+}
+
+/* 섹션별 페이지 상단 컬러 바 & 은은한 페이지 톤 (4대 가이드 색상 유지) */
+.book-page-sheet.page-theme-flow {
+  border-top-color: var(--flow-accent);
+  background: linear-gradient(180deg, #F4FAF2 0%, #FFFFFF 120px);
+}
+.book-page-sheet.page-theme-scripture {
+  border-top-color: var(--scripture-accent);
+  background: linear-gradient(180deg, #F1F8FD 0%, #FFFFFF 120px);
+}
+.book-page-sheet.page-theme-commentary {
+  border-top-color: var(--commentary-accent);
+  background: linear-gradient(180deg, #FEF9EE 0%, #FFFFFF 120px);
+}
+.book-page-sheet.page-theme-question {
+  border-top-color: var(--question-accent);
+  background: linear-gradient(180deg, #F7F3FC 0%, #FFFFFF 120px);
+}
+.book-page-sheet.page-theme-prayer {
+  border-top-color: var(--accent);
+  background: linear-gradient(180deg, #FBF7EE 0%, #FFFFFF 140px);
+}
+
+/* 책 내부 섹션: 불필요한 이중 박스 제거하고 넓은 읽기 면적 확보 */
+.book-page-body .qt-section {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+  margin-bottom: 0;
+}
+
+.book-page-body .section-header {
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(31, 36, 33, 0.08);
+}
+
+.section-badge {
+  font-size: 15px;
+  padding: 6px 14px;
+}
+
+.section-hint {
+  font-size: 13px;
+  color: #5A645E;
+}
+
+/* 1쪽(흐름) 오프닝 헤더: 중복 날짜 이동 바 제거하고 깔끔하게 */
+.book-opening-head {
+  padding: 4px 0 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #EAE2D3;
+  text-align: left;
+}
+
+.book-opening-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.book-opening-head .reading-date-label {
+  margin-bottom: 0;
+  font-size: 13px;
+  padding: 4px 12px;
+}
+
+.share-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--border-strong);
+  background: #FFFFFF;
+  color: #46504A;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 32px;
+}
+.share-mini-btn:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.book-opening-head .reading-ref-title {
+  font-size: clamp(23px, 5vw, 29px);
+  margin: 0 0 8px;
+  line-height: 1.3;
+  color: #161B18;
+}
+
+.book-opening-head .reading-theme-quote {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #3E4842;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* 1. 말씀의 흐름 가독성 */
+.flow-list {
+  gap: 14px;
+}
+
+.flow-list li {
+  padding: 13px 16px 13px 34px;
+  background: var(--flow-bg);
+  border: 1px solid var(--flow-border);
+  border-radius: 14px;
+  font-size: var(--reading-size);
+  line-height: 1.85;
+  color: #1B291E;
+}
+
+.flow-list li::before {
+  left: 14px;
+  top: 24px;
+  width: 8px;
+  height: 8px;
+}
+
+/* 2. 본문 & 3. 해설 단락: 이중 카드 제거, 깔끔한 에디토리얼 구분 */
+.book-page-body .passage-block {
+  background: transparent;
+  border: none;
+  border-radius: 14px;
+  padding: 0 0 22px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid #ECE5D8;
+}
+
+.book-page-body .passage-block:last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+.book-page-body .passage-block.jump-highlight {
+  background: #FFFDF5;
+  padding: 14px 14px;
+  margin: -14px -14px 18px;
+  box-shadow: 0 0 0 2px rgba(47, 79, 66, 0.25);
+  border-bottom-color: transparent;
+}
+
+.subhead-jump-btn {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  margin: 0 0 16px;
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid transparent;
+}
+
+.section-scripture .subhead-jump-btn {
+  background: var(--scripture-bg);
+  border-color: var(--scripture-border);
+}
+
+.section-commentary .subhead-jump-btn {
+  background: var(--commentary-bg);
+  border-color: var(--commentary-border);
+}
+
+.subhead-title-text,
+.subhead-static {
+  font-size: calc(var(--reading-size) + 0.5px);
+  font-weight: 800;
+  color: #161B18;
+  line-height: 1.48;
+  word-break: keep-all;
+}
+
+.subhead-static {
+  margin: 0 0 14px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #F6F3EC;
+}
+
+.jump-pill {
+  font-size: 12.5px;
+  padding: 4px 10px;
+  margin-top: 2px;
+}
+
+/* 성경 본문 절 가독성 */
+.verse-list {
+  gap: 13px;
+}
+
+.verse-row {
+  gap: 11px;
+  font-size: var(--reading-size);
+  line-height: var(--reading-lh);
+  color: #161D24;
+}
+
+.verse-num {
+  min-width: 26px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--scripture-accent);
+  font-variant-numeric: tabular-nums;
+  padding-top: 2px;
+}
+
+/* 말씀 해설 가독성 */
+.commentary-headline {
+  font-size: calc(var(--reading-size) + 1.5px);
+  font-weight: 800;
+  color: #54360A;
+  margin: 0 0 22px;
+  padding: 15px 18px;
+  background: var(--commentary-bg);
+  border: 1px solid var(--commentary-border);
+  border-left: 4px solid var(--commentary-accent);
+  border-radius: 12px;
+  line-height: 1.6;
+}
+
+.commentary-para {
+  margin: 0 0 18px;
+  font-size: var(--reading-size);
+  line-height: var(--reading-lh);
+  color: #1E1A14;
+}
+
+/* 4. 질문 가독성 */
+.question-privacy-box {
+  background: var(--question-bg);
+  border: 1px solid var(--question-border);
+  border-left: 4px solid var(--question-accent);
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  line-height: 1.68;
+  color: #35274D;
+}
+
+.question-item {
+  background: #FCFAFF;
+  border: 1px solid var(--question-border);
+  border-radius: 16px;
+  padding: 18px 18px;
+  margin-bottom: 16px;
+}
+
+.question-label {
+  font-size: var(--reading-size);
+  font-weight: 700;
+  color: #211830;
+  margin-bottom: 12px;
+  line-height: 1.72;
+}
+
+.question-textarea {
+  min-height: 124px;
+  padding: 14px 16px;
+  font-size: 16.5px;
+  line-height: 1.75;
+  color: #181D1A;
+}
+
+.browser-storage-note {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #52456A;
+  background: #F7F4FB;
+  padding: 12px 14px;
+}
+
+/* 5. 기도 가독성 */
+.book-page-body .section-prayer {
+  background: var(--prayer-bg);
+  border: 1px solid var(--prayer-border);
+  border-radius: 16px;
+  padding: 24px 22px;
+}
+
+.prayer-title {
+  font-size: 15.5px;
+  margin-bottom: 14px;
+}
+
+.prayer-text {
+  font-size: calc(var(--reading-size) + 0.5px);
+  line-height: 2.05;
+  color: #241E15;
+}
+
+/* 하단 책 넘김 바 & 안내 문구 */
+.book-bottom-bar {
+  margin-top: 26px;
+  padding-top: 18px;
+}
+
+.book-page-btn {
+  padding: 11px 16px;
+  font-size: 14px;
+  min-height: 44px;
+}
+
+.book-swipe-footer-hint {
+  text-align: center;
+  font-size: 12.5px;
+  color: #6B756E;
+  margin: 12px 0 0;
+}
+
+@media (max-width: 560px) {
+  .main-container {
+    padding: 14px 12px 56px;
+  }
+  .book-page-sheet {
+    padding: 20px 16px 20px;
+    border-radius: 6px 16px 16px 6px;
+  }
+  .book-page-body .passage-block.jump-highlight {
+    margin: -10px -10px 16px;
+    padding: 10px 10px;
+  }
+  .chapter-tab {
+    font-size: 12px;
+    padding: 8px 2px;
+    min-height: 40px;
+  }
+  .book-page-btn {
+    padding: 10px 12px;
+    font-size: 13.5px;
+  }
+  .question-item {
+    padding: 15px 14px;
+  }
+  .book-page-body .section-prayer {
+    padding: 20px 16px;
+  }
+}
+
+
+/* 4. 질문에서 말씀·해설 바로가기 버튼 */
+.question-jump-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.q-jump-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 36px;
+  border: 1px solid transparent;
+  transition: transform 0.14s ease, filter 0.14s ease;
+  white-space: nowrap;
+}
+.q-jump-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(0.97);
+}
+.q-jump-scripture {
+  background: var(--scripture-bg);
+  border-color: var(--scripture-border);
+  color: var(--scripture-accent);
+}
+.q-jump-commentary {
+  background: var(--commentary-bg);
+  border-color: var(--commentary-border);
+  color: var(--commentary-accent);
+}
+
+
+/* 말씀·해설에서 묵상(4.질문)으로 바로 돌아가기 버튼 */
+.q-jump-question {
+  background: var(--question-bg);
+  border-color: var(--question-border);
+  color: var(--question-accent);
+}
+.floating-return-q-btn {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  z-index: 65;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: #634492;
+  color: #FFFFFF;
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  min-height: 46px;
+  white-space: nowrap;
+  box-shadow: 0 10px 28px rgba(55, 34, 88, 0.34);
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+.floating-return-q-btn:hover {
+  background: #52357D;
+  transform: translateX(-50%) translateY(-2px);
+}
+.main-container {
+  padding-bottom: 92px;
+}
+
+
+/* ==================== 스크롤 시 상단 고정 5쪽 바로가기 바 ==================== */
+.sticky-chapter-bar {
+  position: sticky;
+  top: 60px;
+  z-index: 45;
+  background: rgba(250, 248, 244, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  margin: 0 -18px 14px;
+  padding: 8px 18px;
+  border-bottom: 1px solid rgba(226, 218, 203, 0.85);
+}
+.sticky-chapter-bar .book-chapter-tabs {
+  margin-bottom: 0;
+}
+@media (max-width: 560px) {
+  .sticky-chapter-bar {
+    margin: 0 -12px 12px;
+    padding: 7px 12px;
+  }
+}
+
+/* ==================== 성경 개관 책 넘김 & 가독성 개선 ==================== */
+#overviewModal .modal-dialog.wide {
+  max-width: 720px;
+  padding: 22px 22px 20px;
+  background: #FAF8F4;
+}
+#overviewModal .modal-title {
+  font-size: clamp(18px, 4.2vw, 21px);
+  line-height: 1.35;
+  color: #161B18;
+  word-break: keep-all;
+}
+.overview-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 6px 0 14px;
+}
+.overview-tab {
+  border: 1px solid #E2DACB;
+  background: #FFFFFF;
+  color: #46504A;
+  border-radius: 11px;
+  padding: 8px 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  min-height: 40px;
+  transition: all 0.15s ease;
+}
+.overview-tab:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+.overview-tab.active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(47, 79, 66, 0.22);
+}
+.overview-book-stage {
+  perspective: 1600px;
+}
+.overview-book-sheet {
+  background: linear-gradient(180deg, #F5FAF4 0%, #FFFFFF 110px);
+  border: 1px solid #E3DAC9;
+  border-top: 4px solid var(--brand);
+  border-radius: 8px 18px 18px 8px;
+  padding: 22px 22px 20px;
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform-origin: left center;
+  box-shadow:
+    -3px 0 0 -1px #EFE8DA,
+    3px 0 0 -1px #F3EDE1,
+    0 8px 24px rgba(32, 28, 20, 0.07);
+}
+.overview-book-sheet.flip-out-next { animation: pageTurnOutNext 0.2s cubic-bezier(0.4, 0, 1, 1) forwards; }
+.overview-book-sheet.flip-in-next { animation: pageTurnInNext 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.overview-book-sheet.flip-out-prev { animation: pageTurnOutPrev 0.2s cubic-bezier(0.4, 0, 1, 1) forwards; }
+.overview-book-sheet.flip-in-prev { animation: pageTurnInPrev 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+.overview-sec-heading {
+  font-size: calc(var(--reading-size) + 1px);
+  font-weight: 800;
+  color: var(--brand);
+  margin: 0 0 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #E8E1D5;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+.overview-content p {
+  font-size: var(--reading-size);
+  line-height: var(--reading-lh);
+  color: #181D1A;
+  margin: 0 0 16px;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.overview-content p:last-child {
+  margin-bottom: 0;
+}
+.overview-content .overview-subhead {
+  font-size: calc(var(--reading-size) - 0.5px);
+  font-weight: 800;
+  color: #1E362C;
+  background: #EDF4F0;
+  border-left: 3px solid var(--brand);
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin: 18px 0 10px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.overview-content .overview-subhead:first-child {
+  margin-top: 0;
+}
+.overview-content ul {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.overview-content li {
+  position: relative;
+  padding: 11px 14px 11px 30px;
+  background: #FAF8F3;
+  border: 1px solid #ECE5D8;
+  border-radius: 12px;
+  font-size: var(--reading-size);
+  line-height: 1.85;
+  color: #1A221E;
+  margin-bottom: 0;
+  word-break: keep-all;
+}
+.overview-content li::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 22px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+.overview-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px dashed #DDD3C1;
+}
+@media (max-width: 560px) {
+  #overviewModal .modal-dialog.wide {
+    padding: 16px 14px 16px;
+  }
+  .overview-book-sheet {
+    padding: 18px 15px 16px;
+    min-height: 300px;
+  }
+  .overview-tab {
+    font-size: 11.5px;
+    padding: 7px 2px;
+  }
+}
+
+</style>
+</head>
+<body class="font-md">
+    <div id="installBanner" class="install-banner" role="region" aria-label="앱 설치 안내">
+    <div class="install-banner-inner">
+      <div class="install-banner-text">
+        <span id="installBannerTitle" class="install-banner-title">📲 암미Q.T 앱을 홈 화면에 바로 설치하세요</span>
+        <span id="installBannerSub" class="install-banner-sub">버튼 한 번으로 앱처럼 매일 편하게 열 수 있습니다</span>
+      </div>
+      <div class="install-banner-actions">
+        <button type="button" id="installAppBtn" class="btn-install-now">앱 설치</button>
+        <button type="button" id="dismissInstallBtn" class="btn-install-dismiss" aria-label="설치 배너 닫기">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" id="brandHomeBtn" class="brand-btn" aria-label="첫 화면으로 이동">
+        <span class="brand-emblem">
+          <img id="brandIconImg" src="./icon-192.png" alt="상암교회 큐티 아이콘" />
+        </span>
+        <span class="brand-text-wrap">
+          <span class="brand-church" id="headerChurchName">상암교회</span>
+          <span class="brand-title" id="headerSiteName">암미Q.T</span>
+        </span>
+      </button>
+
+      <div class="header-actions">
+        <button type="button" id="headerArchiveBtn" class="user-pill-btn" aria-label="날짜 목록으로 이동">
+          <span>📅 1월 목록</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="appRoot" class="main-container" aria-live="polite">
+    <div class="card" style="text-align:center; padding: 48px 20px; color: var(--text-muted);">
+      말씀을 불러오는 중입니다...
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p style="margin:0 0 4px; font-weight:700; color: var(--text-secondary);">암미Q.T · 상암교회</p>
+    <p style="margin:0;">묵상 기록은 이 기기 브라우저에만 안전하게 저장되며 관리자에게 전송되지 않습니다.</p>
+  </footer>
+
+  <!-- 성경 개관 모달 -->
+  <div id="overviewModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="overviewModalTitle">
+    <div class="modal-dialog wide">
+      <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:10px;">
+        <h2 id="overviewModalTitle" class="modal-title" style="margin:0;">성경 개관</h2>
+        <button type="button" id="closeOverviewBtn" class="btn-outline" style="min-height:36px; padding:6px 12px;">닫기</button>
+      </div>
+      <div id="overviewModalBody" class="overview-body"></div>
+    </div>
+  </div>
+
+    <div id="installModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="modal-dialog">
+      <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:8px;">
+        <h2 id="installModalTitle" class="modal-title" style="margin:0;">📲 암미Q.T 앱 설치 방법</h2>
+        <button type="button" id="closeInstallModalBtn" class="btn-outline" style="min-height:36px; padding:6px 12px;">닫기</button>
+      </div>
+      <p id="installModalDesc" class="modal-desc" style="margin-bottom:10px;"></p>
+      <div id="installModalSteps" class="install-step-list"></div>
+      <div class="modal-actions" id="installModalActions"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+// 상암교회 큐티 홈페이지 설정 파일
+window.QT_CONFIG = {
+  siteId: "sangam-qt-2027",
+  churchName: "상암교회",
+  siteName: "암미Q.T",
+  siteTitle: "암미Q.T",
+  siteDescription: "매일 말씀과 해설, 질문으로 주님과 동행하는 암미Q.T입니다.",
+  // GitHub Pages 배포 주소 (예: "https://계정명.github.io/daily-qt")
+  // 비워 두면 현재 브라우저 주소를 자동으로 사용합니다.
+  siteOriginUrl: "https://rlaqkdnf1111.github.io/sangam-qt",
+  // 배포 하위 경로 (예: "/daily-qt/", 루트 배포 시 "/")
+  basePath: "./"
+};
+
+</script>
+<script>
+// 상암교회 오늘의 말씀 묵상 - 메인 애플리케이션 (이름 입력 및 완료 체크 제외 버전)
+(function () {
+  var cfg = window.QT_CONFIG || {};
+  var SITE_ID = cfg.siteId || "sangam-qt-2027";
+  var HERO_IMG_SRC = window.EMBEDDED_HERO_IMG || "./hero-banner.jpg";
+  var ICON_IMG_SRC = window.EMBEDDED_ICON_IMG || "./icon-192.png";
+
+  var state = {
+    data: null,
+    readingsByDate: {},
+    sortedDates: [],
+    currentView: "home", // "home" | "reading"
+    currentDate: null,
+    bookFilter: "all",
+    fontSize: "md", // sm | md | lg
+    serifMode: false,
+    bookPage: 0,
+    flipDir: null,
+    isFlipping: false,
+    pendingJumpId: null,
+    returnToQuestion: false,
+    overviewIdx: null,
+    overviewPage: 0,
+    overviewFlipDir: null,
+    overviewIsFlipping: false
+  };
+
+  function getSeoulDateString() {
+    try {
+      return new Intl.DateTimeFormat("sv-SE", {
+        timeZone: "Asia/Seoul",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).format(new Date());
+    } catch (e) {
+      var now = new Date();
+      var utc = now.getTime() + now.getTimezoneOffset() * 60000;
+      var kst = new Date(utc + 9 * 3600000);
+      return kst.toISOString().slice(0, 10);
+    }
+  }
+
+  function lsGet(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+  }
+
+  function lsSet(key, val) {
+    try { window.localStorage.setItem(key, val); } catch (e) { /* noop */ }
+  }
+
+  function escHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function getNoteKey(dateStr, qId) {
+    return "qt_note::" + SITE_ID + "::" + dateStr + "::" + qId;
+  }
+
+  function hasAnyNoteForDate(reading) {
+    if (!reading || !reading.questions) return false;
+    for (var i = 0; i < reading.questions.length; i++) {
+      var val = lsGet(getNoteKey(reading.date, reading.questions[i].id));
+      if (val && val.trim().length > 0) return true;
+    }
+    return false;
+  }
+
+  var toastTimer = null;
+  function showToast(msg) {
+    var el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      el.classList.remove("show");
+    }, 2600);
+  }
+
+  function copyToClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast("주소를 복사했습니다. Chrome 또는 Safari에 붙여넣어 열어 주세요.");
+      }).catch(function () {
+        fallbackCopy(text);
+      });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("주소를 복사했습니다. Chrome 또는 Safari에 붙여넣어 열어 주세요.");
+    } catch (e) {
+      showToast("브라우저 주소창에서 링크를 복사해 주세요.");
+    }
+  }
+
+  function applyTypography() {
+    document.body.classList.remove("font-sm", "font-md", "font-lg");
+    document.body.classList.add("font-" + state.fontSize);
+    if (state.serifMode) {
+      document.body.classList.add("reading-serif");
+    } else {
+      document.body.classList.remove("reading-serif");
+    }
+  }
+
+  function getOverviewTabLabel(heading, idx) {
+    var labels = ["1.소개", "2.핵심주제", "3.묵상흐름", "4.길잡이"];
+    if (labels[idx]) return labels[idx];
+    return (idx + 1) + "쪽";
+  }
+
+  function renderOverviewBook() {
+    var overviews = (state.data && state.data.overviews) || [];
+    var ov = overviews[state.overviewIdx];
+    if (!ov) return;
+    var sections = ov.sections || [];
+    if (!sections.length) return;
+    if (state.overviewPage >= sections.length) state.overviewPage = 0;
+
+    var curIdx = state.overviewPage;
+    var sec = sections[curIdx];
+    var flipClass = state.overviewFlipDir === "next" ? " flip-in-next" : (state.overviewFlipDir === "prev" ? " flip-in-prev" : "");
+    state.overviewFlipDir = null;
+
+    var tabsHtml =
+      "<div class=\"overview-tabs\" role=\"tablist\" aria-label=\"개관 목차\">" +
+        sections.map(function (s, i) {
+          return "<button type=\"button\" role=\"tab\" aria-selected=\"" + (i === curIdx ? "true" : "false") + "\" class=\"overview-tab" + (i === curIdx ? " active" : "") + "\" data-ov-page=\"" + i + "\">" + escHtml(getOverviewTabLabel(s.heading, i)) + "</button>";
+        }).join("") +
+      "</div>";
+
+    var contentHtml = "";
+    if (sec.heading) {
+      contentHtml += "<h3 class=\"overview-sec-heading\">" + escHtml(sec.heading) + "</h3>";
+    }
+    var inList = false;
+    (sec.items || []).forEach(function (item) {
+      if (item.type === "bullet") {
+        if (!inList) { contentHtml += "<ul>"; inList = true; }
+        contentHtml += "<li class=\"reading-body-text\">" + escHtml(item.text) + "</li>";
+      } else {
+        if (inList) { contentHtml += "</ul>"; inList = false; }
+        if (item.type === "subhead") {
+          contentHtml += "<div class=\"overview-subhead\">" + escHtml(item.text) + "</div>";
+        } else {
+          contentHtml += "<p class=\"reading-body-text\">" + escHtml(item.text) + "</p>";
+        }
+      }
+    });
+    if (inList) contentHtml += "</ul>";
+
+    var hasPrev = curIdx > 0;
+    var hasNext = curIdx < sections.length - 1;
+    var bottomHtml =
+      "<div class=\"overview-bottom-bar\">" +
+        "<button type=\"button\" class=\"book-page-btn\" " + (hasPrev ? "data-ov-page=\"" + (curIdx - 1) + "\" data-ov-dir=\"prev\"" : "disabled") + ">← 이전 쪽</button>" +
+        "<span class=\"book-page-num\">" + (curIdx + 1) + " / " + sections.length + "쪽</span>" +
+        "<button type=\"button\" class=\"book-page-btn primary\" " + (hasNext ? "data-ov-page=\"" + (curIdx + 1) + "\" data-ov-dir=\"next\"" : "disabled") + ">다음 쪽 →</button>" +
+      "</div>";
+
+    var bodyEl = document.getElementById("overviewModalBody");
+    bodyEl.innerHTML =
+      tabsHtml +
+      "<div class=\"overview-book-stage\">" +
+        "<article id=\"overviewBookSheet\" class=\"overview-book-sheet" + flipClass + "\">" +
+          "<div class=\"overview-content\">" + contentHtml + "</div>" +
+          bottomHtml +
+        "</article>" +
+      "</div>" +
+      "<p class=\"book-swipe-footer-hint\">좌우로 밀거나 버튼을 눌러 개관을 책처럼 넘겨 보세요</p>";
+
+    bodyEl.querySelectorAll("[data-ov-page]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var target = parseInt(btn.getAttribute("data-ov-page"), 10);
+        var dir = btn.getAttribute("data-ov-dir") || null;
+        goToOverviewPage(target, dir);
+      });
+    });
+
+    var sheet = document.getElementById("overviewBookSheet");
+    if (sheet) {
+      var sx = 0, sy = 0;
+      sheet.addEventListener("touchstart", function (e) {
+        if (e.touches && e.touches.length === 1) {
+          sx = e.touches[0].clientX;
+          sy = e.touches[0].clientY;
+        }
+      }, { passive: true });
+      sheet.addEventListener("touchend", function (e) {
+        if (!e.changedTouches || !e.changedTouches.length) return;
+        var dx = e.changedTouches[0].clientX - sx;
+        var dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0 && hasNext) goToOverviewPage(curIdx + 1, "next");
+          else if (dx > 0 && hasPrev) goToOverviewPage(curIdx - 1, "prev");
+        }
+      }, { passive: true });
+    }
+  }
+
+  function goToOverviewPage(targetIdx, explicitDir) {
+    var overviews = (state.data && state.data.overviews) || [];
+    var ov = overviews[state.overviewIdx];
+    if (!ov || state.overviewIsFlipping) return;
+    var sections = ov.sections || [];
+    if (targetIdx < 0 || targetIdx >= sections.length || targetIdx === state.overviewPage) return;
+
+    var dir = explicitDir || (targetIdx > state.overviewPage ? "next" : "prev");
+    var sheet = document.getElementById("overviewBookSheet");
+    if (sheet) {
+      state.overviewIsFlipping = true;
+      sheet.classList.remove("flip-in-next", "flip-in-prev");
+      sheet.classList.add(dir === "next" ? "flip-out-next" : "flip-out-prev");
+      setTimeout(function () {
+        state.overviewIsFlipping = false;
+        state.overviewPage = targetIdx;
+        state.overviewFlipDir = dir;
+        renderOverviewBook();
+        var dlg = document.querySelector("#overviewModal .modal-dialog");
+        if (dlg) dlg.scrollTop = 0;
+      }, 190);
+      return;
+    }
+    state.overviewPage = targetIdx;
+    state.overviewFlipDir = dir;
+    renderOverviewBook();
+  }
+
+  function openOverviewModal(index) {
+    var overviews = (state.data && state.data.overviews) || [];
+    var ov = overviews[index];
+    if (!ov) return;
+    var modal = document.getElementById("overviewModal");
+    var titleEl = document.getElementById("overviewModalTitle");
+    titleEl.textContent = ov.title;
+    state.overviewIdx = index;
+    state.overviewPage = 0;
+    state.overviewFlipDir = null;
+    state.overviewIsFlipping = false;
+    renderOverviewBook();
+    modal.classList.add("open");
+    var dlg = modal.querySelector(".modal-dialog");
+    if (dlg) dlg.scrollTop = 0;
+  }
+
+  function closeOverviewModal() {
+    var modal = document.getElementById("overviewModal");
+    if (modal) modal.classList.remove("open");
+    state.overviewIdx = null;
+  }
+
+  function navigateToHome(scrollToArchive) {
+    state.currentView = "home";
+    state.currentDate = null;
+    state.returnToQuestion = false;
+    try {
+      if (window.location.hash) {
+        window.history.pushState(null, "", window.location.pathname + window.location.search);
+      }
+    } catch (e) {
+      window.location.hash = "";
+    }
+    render();
+    if (scrollToArchive) {
+      setTimeout(function () {
+        var sec = document.getElementById("archiveSection");
+        if (sec) sec.scrollIntoView({ behavior: "smooth" });
+      }, 40);
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  function navigateToDate(dateStr) {
+    if (!state.readingsByDate[dateStr]) {
+      showToast("해당 날짜의 큐티 원고가 아직 준비되지 않았습니다.");
+      return;
+    }
+    state.currentView = "reading";
+    state.currentDate = dateStr;
+    state.bookPage = 0;
+    state.flipDir = null;
+    state.pendingJumpId = null;
+    state.returnToQuestion = false;
+    lsSet("qt_last_date::" + SITE_ID, dateStr);
+    try {
+      window.location.hash = "#/" + dateStr;
+    } catch (e) { /* noop */ }
+    render();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function getBookPagesMeta(reading) {
+    var pages = [
+      { key: "flow", short: "1.흐름", title: "말씀의 흐름" },
+      { key: "scripture", short: "2.본문", title: "본문" },
+      { key: "commentary", short: "3.해설", title: "해설" },
+      { key: "question", short: "4.질문", title: "질문과 묵상" }
+    ];
+    if (reading && reading.prayer) {
+      pages.push({ key: "prayer", short: "5.기도", title: "오늘의 기도" });
+    }
+    return pages;
+  }
+
+  function goToBookPage(targetIdx, explicitDir, jumpTargetId) {
+    var reading = state.readingsByDate[state.currentDate];
+    if (!reading || state.isFlipping) return;
+    var pages = getBookPagesMeta(reading);
+    if (targetIdx < 0 || targetIdx >= pages.length) return;
+    if (targetIdx === state.bookPage && !jumpTargetId) return;
+
+    var dir = explicitDir || (targetIdx > state.bookPage ? "next" : "prev");
+    var sheet = document.getElementById("bookPageSheet");
+
+    if (sheet && targetIdx !== state.bookPage) {
+      state.isFlipping = true;
+      sheet.classList.remove("flip-in-next", "flip-in-prev");
+      sheet.classList.add(dir === "next" ? "flip-out-next" : "flip-out-prev");
+      setTimeout(function () {
+        state.isFlipping = false;
+        state.bookPage = targetIdx;
+        state.flipDir = dir;
+        state.pendingJumpId = jumpTargetId || null;
+        render();
+        if (!jumpTargetId) {
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }
+      }, 200);
+      return;
+    }
+
+    state.bookPage = targetIdx;
+    state.flipDir = dir;
+    state.pendingJumpId = jumpTargetId || null;
+    render();
+  }
+
+  function getHashDate() {
+    var m = (window.location.hash || "").match(/^#\/(\d{4}-\d{2}-\d{2})$/);
+    return m ? m[1] : null;
+  }
+
+  function renderHome() {
+    var today = getSeoulDateString();
+    var todayReading = state.readingsByDate[today] || null;
+    var firstDate = state.sortedDates[0] || "2027-01-01";
+    var firstReading = state.readingsByDate[firstDate];
+
+    var heroHtml = "";
+    if (todayReading) {
+      heroHtml =
+        "<section class=\"hero-card\">" +
+          "<img class=\"hero-bg-img\" src=\"" + HERO_IMG_SRC + "\" alt=\"\" aria-hidden=\"true\" />" +
+          "<div class=\"hero-scrim\"></div>" +
+          "<div class=\"hero-content\">" +
+            "<div class=\"hero-eyebrow\">오늘의 말씀</div>" +
+            "<p class=\"hero-date\">" + escHtml(todayReading.dateLabel) + "</p>" +
+            "<h1 class=\"hero-reference\">" + escHtml(todayReading.reference) + "</h1>" +
+            (todayReading.commentaryHeadline
+              ? "<p class=\"hero-headline\">“" + escHtml(todayReading.commentaryHeadline) + "”</p>"
+              : "") +
+            "<div class=\"hero-actions\">" +
+              "<button type=\"button\" class=\"btn-primary\" data-open-date=\"" + escHtml(todayReading.date) + "\">오늘의 큐티 읽기 →</button>" +
+            "</div>" +
+          "</div>" +
+        "</section>";
+    } else {
+      heroHtml =
+        "<section class=\"hero-card\">" +
+          "<img class=\"hero-bg-img\" src=\"" + HERO_IMG_SRC + "\" alt=\"\" aria-hidden=\"true\" />" +
+          "<div class=\"hero-scrim\"></div>" +
+          "<div class=\"hero-content\">" +
+            "<div class=\"hero-eyebrow\">" + escHtml(today) + " · 오늘 원고 준비 중</div>" +
+            "<h1 class=\"hero-reference\">오늘의 큐티를 준비 중입니다</h1>" +
+            "<p class=\"hero-headline\">2027년 1월(누가복음 1–9장 · 출애굽기 1–3장) 전량 31일 원고가 준비되어 있습니다. 아래 날짜 목록에서 원하시는 말씀을 바로 열어 묵상하실 수 있습니다.</p>" +
+            "<div class=\"hero-actions\">" +
+              (firstReading
+                ? "<button type=\"button\" class=\"btn-primary\" data-open-date=\"" + escHtml(firstReading.date) + "\">1월 1일 큐티부터 읽기 →</button>"
+                : "") +
+              "<button type=\"button\" id=\"scrollToArchiveBtn\" class=\"btn-ghost-light\">날짜 목록 보기 ↓</button>" +
+            "</div>" +
+          "</div>" +
+        "</section>";
+    }
+
+    // 홈 화면 설치 안내 + 묵상 안내(필수 공통 문구)
+    var overviews = (state.data && state.data.overviews) || [];
+    var overviewBtnsHtml = "";
+    if (overviews.length > 0) {
+      overviewBtnsHtml = "<div class=\"overview-strip\">" + overviews.map(function (ov, idx) {
+        return "<button type=\"button\" class=\"overview-btn\" data-open-overview=\"" + idx + "\">📖 " + escHtml(ov.title) + "</button>";
+      }).join("") + "</div>";
+    }
+
+    var installAndPrivacyHtml =
+      "<section class=\"card\" aria-label=\"홈 화면 설치 안내 및 묵상 안내\">" +
+        "<div class=\"card-title-row\">" +
+          "<h2 class=\"card-title\">📱 홈 화면에 추가해 앱처럼 사용하기</h2>" +
+        "</div>" +
+        "<div class=\"install-grid\">" +
+          "<div class=\"install-box\">" +
+            "<strong>안드로이드 (Chrome)</strong>" +
+            "<p>오른쪽 위 메뉴(⋮) → <b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 누르세요.</p>" +
+          "</div>" +
+          "<div class=\"install-box\">" +
+            "<strong>아이폰 (Safari)</strong>" +
+            "<p>아래쪽 공유 버튼(□↑) → <b>홈 화면에 추가</b>를 누르세요.</p>" +
+          "</div>" +
+        "</div>" +
+        "<div class=\"kakao-tip\">" +
+          "<span>카카오톡 안에서 메뉴가 안 보이면 링크를 복사해 Chrome이나 Safari에서 열어 주세요.</span>" +
+          "<button type=\"button\" id=\"copySiteUrlBtn\" class=\"btn-outline\" style=\"min-height:36px; padding:6px 12px;\">링크 복사</button>" +
+        "</div>" +
+        "<div class=\"privacy-callout\" style=\"margin-top:16px;\">" +
+          "<p class=\"privacy-callout-title\">🔒 하나님과 나만의 묵상</p>" +
+          "<p>이곳에 기록하신 묵상은 관리자에게도 전송되지 않습니다. 하나님 앞에서 마음을 열고 자유롭게 기록해 주세요.</p>" +
+        "</div>" +
+        overviewBtnsHtml +
+      "</section>";
+
+    // 연도·월별 날짜 목록
+    var filteredReadings = state.data.readings.filter(function (r) {
+      if (state.bookFilter === "all") return true;
+      return r.book === state.bookFilter;
+    });
+
+    var gridItemsHtml = filteredReadings.map(function (r) {
+      var isToday = r.date === today;
+      var hasNote = hasAnyNoteForDate(r);
+      return (
+        "<button type=\"button\" class=\"date-item" + (isToday ? " is-today" : "") + "\" data-open-date=\"" + escHtml(r.date) + "\">" +
+          "<div class=\"date-item-top\">" +
+            "<span class=\"date-item-day\">" + escHtml(r.dateLabel.replace(/^2027년\s*/, "")) + "</span>" +
+            "<span class=\"date-item-badges\">" +
+              (isToday ? "<span class=\"badge-pill badge-today\">오늘</span>" : "") +
+              (hasNote ? "<span class=\"badge-pill badge-note\">묵상</span>" : "") +
+            "</span>" +
+          "</div>" +
+          "<div class=\"date-item-ref\">" + escHtml(r.reference) + "</div>" +
+          "<div class=\"date-item-hl\">" + escHtml(r.commentaryHeadline || "") + "</div>" +
+        "</button>"
+      );
+    }).join("");
+
+    var archiveHtml =
+      "<section id=\"archiveSection\" class=\"card\" aria-label=\"날짜별 큐티 목록\">" +
+        "<div class=\"archive-controls\">" +
+          "<h2 class=\"card-title\">📅 날짜별 큐티 목록</h2>" +
+          "<div class=\"filter-tabs\" role=\"tablist\" aria-label=\"성경 권별 필터\">" +
+            "<button type=\"button\" class=\"filter-tab" + (state.bookFilter === "all" ? " active" : "") + "\" data-book-filter=\"all\">전체 (31)</button>" +
+            "<button type=\"button\" class=\"filter-tab" + (state.bookFilter === "누가복음" ? " active" : "") + "\" data-book-filter=\"누가복음\">누가복음 (27)</button>" +
+            "<button type=\"button\" class=\"filter-tab" + (state.bookFilter === "출애굽기" ? " active" : "") + "\" data-book-filter=\"출애굽기\">출애굽기 (4)</button>" +
+          "</div>" +
+        "</div>" +
+        "<div class=\"month-heading\">2027년 1월</div>" +
+        "<div class=\"date-grid\">" + gridItemsHtml + "</div>" +
+      "</section>";
+
+    return heroHtml + installAndPrivacyHtml + archiveHtml;
+  }
+
+  function renderReading() {
+    var reading = state.readingsByDate[state.currentDate];
+    if (!reading) return renderHome();
+
+    var idx = state.sortedDates.indexOf(reading.date);
+    var prevDate = idx > 0 ? state.sortedDates[idx - 1] : null;
+    var nextDate = idx >= 0 && idx < state.sortedDates.length - 1 ? state.sortedDates[idx + 1] : null;
+
+    var toolbarHtml =
+      "<div class=\"reading-toolbar\">" +
+        "<button type=\"button\" id=\"backHomeBtn\" class=\"back-home-btn\">← 날짜 목록</button>" +
+        "<div class=\"typo-controls\" aria-label=\"글자 크기 및 서체 조절\">" +
+          "<button type=\"button\" class=\"typo-btn" + (state.fontSize === "sm" ? " active" : "") + "\" data-font-size=\"sm\">가-</button>" +
+          "<button type=\"button\" class=\"typo-btn" + (state.fontSize === "md" ? " active" : "") + "\" data-font-size=\"md\">보통</button>" +
+          "<button type=\"button\" class=\"typo-btn" + (state.fontSize === "lg" ? " active" : "") + "\" data-font-size=\"lg\">가+</button>" +
+          "<button type=\"button\" class=\"typo-btn" + (state.serifMode ? " active" : "") + "\" id=\"toggleSerifBtn\">명조</button>" +
+        "</div>" +
+      "</div>";
+
+    var headerHtml =
+      "<header class=\"book-opening-head\">" +
+        "<div class=\"book-opening-top\">" +
+          "<span class=\"reading-date-label\">" + escHtml(reading.dateLabel) + "</span>" +
+          "<button type=\"button\" class=\"share-mini-btn\" id=\"shareCurrentBtn\">링크 복사</button>" +
+        "</div>" +
+        "<h1 class=\"reading-ref-title\">" + escHtml(reading.reference) + "</h1>" +
+        (reading.commentaryHeadline
+          ? "<p class=\"reading-theme-quote\">“" + escHtml(reading.commentaryHeadline) + "”</p>"
+          : "") +
+      "</header>";
+
+    // 1. 말씀의 흐름 (연두)
+    var flowHtml =
+      "<section class=\"qt-section section-flow\" aria-label=\"말씀의 흐름\">" +
+        "<div class=\"section-header\">" +
+          "<span class=\"section-badge\">🌿 말씀의 흐름</span>" +
+        "</div>" +
+        "<ul class=\"flow-list\">" +
+          reading.flow.map(function (f) {
+            return "<li>" + escHtml(f) + "</li>";
+          }).join("") +
+        "</ul>" +
+      "</section>";
+
+    // 2. 본문 (하늘색)
+    var scriptureBlocksHtml = reading.scripture.map(function (sec) {
+      var headHtml = "";
+      if (sec.title) {
+        if (sec.linkedCommentaryId) {
+          headHtml =
+            "<button type=\"button\" class=\"subhead-jump-btn\" data-jump-target=\"block-" + escHtml(sec.linkedCommentaryId) + "\">" +
+              "<span class=\"subhead-title-text\">" + sec.number + ") " + escHtml(sec.title) + "</span>" +
+              "<span class=\"jump-pill\">해설 ↓</span>" +
+            "</button>";
+        } else {
+          headHtml = "<h3 class=\"subhead-static\">" + sec.number + ") " + escHtml(sec.title) + "</h3>";
+        }
+      }
+      var versesHtml = sec.verses.map(function (v) {
+        return (
+          "<div class=\"verse-row reading-body-text\">" +
+            "<span class=\"verse-num\">" + escHtml(v.num) + "</span>" +
+            "<span>" + escHtml(v.text) + "</span>" +
+          "</div>"
+        );
+      }).join("");
+
+      return (
+        "<div id=\"block-" + escHtml(sec.id) + "\" class=\"passage-block\">" +
+          headHtml +
+          "<div class=\"verse-list\">" + versesHtml + "</div>" +
+        "</div>"
+      );
+    }).join("");
+
+    var scriptureHtml =
+      "<section class=\"qt-section section-scripture\" aria-label=\"성경 본문\">" +
+        "<div class=\"section-header\">" +
+          "<span class=\"section-badge\">📖 본문</span>" +
+          "<button type=\"button\" class=\"q-jump-btn q-jump-question\" data-book-page=\"3\" data-flip-dir=\"next\">✍️ 묵상으로 →</button>" +
+          "<span class=\"section-hint\" style=\"width:100%;\">소제목을 누르면 해당 해설로 이동합니다</span>" +
+        "</div>" +
+        scriptureBlocksHtml +
+      "</section>";
+
+    // 3. 해설 (크림색)
+    var commentaryBlocksHtml = reading.commentary.map(function (sec) {
+      var headHtml = "";
+      if (sec.title) {
+        if (sec.linkedScriptureId) {
+          headHtml =
+            "<button type=\"button\" class=\"subhead-jump-btn\" data-jump-target=\"block-" + escHtml(sec.linkedScriptureId) + "\">" +
+              "<span class=\"subhead-title-text\">" + sec.number + ". " + escHtml(sec.title) + "</span>" +
+              "<span class=\"jump-pill\">본문 ↑</span>" +
+            "</button>";
+        } else {
+          headHtml = "<h3 class=\"subhead-static\">" + sec.number + ". " + escHtml(sec.title) + "</h3>";
+        }
+      }
+      var parasHtml = sec.paragraphs.map(function (p) {
+        return "<p class=\"commentary-para reading-body-text\">" + escHtml(p) + "</p>";
+      }).join("");
+
+      return (
+        "<div id=\"block-" + escHtml(sec.id) + "\" class=\"passage-block\">" +
+          headHtml +
+          parasHtml +
+        "</div>"
+      );
+    }).join("");
+
+    var commentaryHtml =
+      "<section class=\"qt-section section-commentary\" aria-label=\"말씀 해설\">" +
+        "<div class=\"section-header\">" +
+          "<span class=\"section-badge\">💡 해설</span>" +
+          "<button type=\"button\" class=\"q-jump-btn q-jump-question\" data-book-page=\"3\" data-flip-dir=\"next\">✍️ 묵상으로 →</button>" +
+          "<span class=\"section-hint\" style=\"width:100%;\">소제목을 누르면 본문으로 돌아갑니다</span>" +
+        "</div>" +
+        (reading.commentaryHeadline
+          ? "<div class=\"commentary-headline\">“" + escHtml(reading.commentaryHeadline) + "”</div>"
+          : "") +
+        commentaryBlocksHtml +
+      "</section>";
+
+    // 4. 질문 (연보라)
+    var questionsHtml =
+      "<section class=\"qt-section section-question\" aria-label=\"묵상 질문\">" +
+        "<div class=\"section-header\">" +
+          "<span class=\"section-badge\">✍️ 질문과 묵상</span>" +
+          "<div class=\"question-jump-group\" aria-label=\"말씀과 해설 바로가기\">" +
+            "<button type=\"button\" class=\"q-jump-btn q-jump-scripture\" data-book-page=\"1\" data-flip-dir=\"prev\" data-from-question=\"1\">← 📖 말씀 보기</button>" +
+            "<button type=\"button\" class=\"q-jump-btn q-jump-commentary\" data-book-page=\"2\" data-flip-dir=\"prev\" data-from-question=\"1\">← 💡 해설 보기</button>" +
+          "</div>" +
+        "</div>" +
+        "<div class=\"question-privacy-box\">" +
+          "<strong>🔒 하나님과 나만의 묵상</strong>" +
+          "이곳에 기록하신 묵상은 관리자에게도 전송되지 않습니다. 하나님 앞에서 마음을 열고 자유롭게 기록해 주세요." +
+        "</div>" +
+        reading.questions.map(function (q, qIdx) {
+          var savedVal = lsGet(getNoteKey(reading.date, q.id)) || "";
+          return (
+            "<div class=\"question-item\">" +
+              "<label class=\"question-label\" for=\"input-" + escHtml(q.id) + "\">" + (qIdx + 1) + ". " + escHtml(q.text) + "</label>" +
+              "<textarea id=\"input-" + escHtml(q.id) + "\" class=\"question-textarea\" data-qid=\"" + escHtml(q.id) + "\" placeholder=\"오늘 주신 마음을 자유롭게 적어 보세요...\">" + escHtml(savedVal) + "</textarea>" +
+              "<div class=\"question-meta-row\">" +
+                "<span class=\"save-status\" id=\"status-" + escHtml(q.id) + "\">" + (savedVal ? "이 브라우저에 저장됨" : "입력 시 자동 저장") + "</span>" +
+              "</div>" +
+            "</div>"
+          );
+        }).join("") +
+        "<p class=\"browser-storage-note\">답변은 이 브라우저에만 자동 저장됩니다. 다른 기기와 동기화되지 않으며, 같은 브라우저를 함께 쓰는 분에게 보일 수 있습니다. 브라우저 데이터를 지우면 사라질 수 있습니다.</p>" +
+      "</section>";
+
+    // 5. 기도
+    var prayerHtml = reading.prayer
+      ? "<section class=\"section-prayer\" aria-label=\"오늘의 기도\">" +
+          "<h2 class=\"prayer-title\">🙏 오늘의 기도</h2>" +
+          "<p class=\"prayer-text reading-body-text\">" + escHtml(reading.prayer) + "</p>" +
+        "</section>"
+      : "";
+
+    var pages = getBookPagesMeta(reading);
+    if (state.bookPage >= pages.length) state.bookPage = 0;
+    var curPageIdx = state.bookPage;
+    var curMeta = pages[curPageIdx];
+    var flipClass = state.flipDir === "next" ? " flip-in-next" : (state.flipDir === "prev" ? " flip-in-prev" : "");
+    state.flipDir = null;
+
+    var compactDayBar =
+      "<div class=\"day-compact-bar\">" +
+        "<button type=\"button\" class=\"day-mini-nav\" " + (prevDate ? "data-open-date=\"" + prevDate + "\"" : "disabled") + ">← 이전 날</button>" +
+        "<div class=\"day-compact-center\">" +
+          "<div class=\"day-compact-date\">" + escHtml(reading.dateLabel) + "</div>" +
+          "<div class=\"day-compact-ref\">" + escHtml(reading.reference) + "</div>" +
+        "</div>" +
+        "<button type=\"button\" class=\"day-mini-nav\" " + (nextDate ? "data-open-date=\"" + nextDate + "\"" : "disabled") + ">다음 날 →</button>" +
+      "</div>";
+
+    var chapterTabsHtml =
+      "<div class=\"sticky-chapter-bar\">" +
+        "<div class=\"book-chapter-tabs\" role=\"tablist\" aria-label=\"오늘 큐티 책장 목차\">" +
+          pages.map(function (p, i) {
+            return "<button type=\"button\" role=\"tab\" aria-selected=\"" + (i === curPageIdx ? "true" : "false") + "\" class=\"chapter-tab" + (i === curPageIdx ? " active" : "") + "\" data-book-page=\"" + i + "\">" + escHtml(p.short) + "</button>";
+          }).join("") +
+        "</div>" +
+      "</div>";
+
+    var pageBodyHtml = "";
+    if (curMeta.key === "flow") {
+      pageBodyHtml = headerHtml + flowHtml;
+    } else if (curMeta.key === "scripture") {
+      pageBodyHtml = scriptureHtml;
+    } else if (curMeta.key === "commentary") {
+      pageBodyHtml = commentaryHtml;
+    } else if (curMeta.key === "question") {
+      pageBodyHtml = questionsHtml;
+    } else if (curMeta.key === "prayer") {
+      var nextShort = nextDate ? (parseInt(nextDate.slice(5, 7), 10) + "월 " + parseInt(nextDate.slice(8, 10), 10) + "일 큐티 열기 →") : "";
+      pageBodyHtml =
+        prayerHtml +
+        "<div class=\"day-finish-box\">" +
+          "<p>오늘의 말씀 묵상을 마쳤습니다.</p>" +
+          "<div class=\"day-finish-actions\">" +
+            "<button type=\"button\" class=\"btn-outline\" id=\"bottomHomeBtn\">📅 1월 목록으로</button>" +
+            (nextDate ? "<button type=\"button\" class=\"btn-brand\" style=\"min-height:42px; padding:9px 16px; font-size:14px;\" data-open-date=\"" + nextDate + "\">" + escHtml(nextShort) + "</button>" : "") +
+          "</div>" +
+        "</div>";
+    }
+
+    var hasPrevPage = curPageIdx > 0;
+    var hasNextPage = curPageIdx < pages.length - 1;
+    var prevPageLabel = hasPrevPage ? ("← " + pages[curPageIdx - 1].title) : "첫 쪽";
+    var nextPageLabel = hasNextPage ? (pages[curPageIdx + 1].title + " →") : "마지막 쪽";
+
+    var bookBottomHtml =
+      "<div class=\"book-bottom-bar\">" +
+        "<button type=\"button\" class=\"book-page-btn\" " + (hasPrevPage ? "data-book-page=\"" + (curPageIdx - 1) + "\" data-flip-dir=\"prev\"" : "disabled") + ">" + escHtml(prevPageLabel) + "</button>" +
+        "<span class=\"book-page-num\">" + (curPageIdx + 1) + " / " + pages.length + "쪽</span>" +
+        "<button type=\"button\" class=\"book-page-btn primary\" " + (hasNextPage ? "data-book-page=\"" + (curPageIdx + 1) + "\" data-flip-dir=\"next\"" : "disabled") + ">" + escHtml(nextPageLabel) + "</button>" +
+      "</div>" +
+      "<button type=\"button\" class=\"book-corner-flip\" title=\"다음 쪽 넘기기\" aria-label=\"다음 쪽 넘기기\" " + (hasNextPage ? "data-book-page=\"" + (curPageIdx + 1) + "\" data-flip-dir=\"next\"" : "disabled") + "></button>";
+
+    var pageThemeClass = " page-theme-" + curMeta.key;
+
+    return (
+      toolbarHtml +
+      compactDayBar +
+      chapterTabsHtml +
+      "<div class=\"book-stage\">" +
+        "<article id=\"bookPageSheet\" class=\"book-page-sheet" + pageThemeClass + flipClass + "\">" +
+          "<div class=\"book-page-body\">" + pageBodyHtml + "</div>" +
+          bookBottomHtml +
+        "</article>" +
+      "</div>" +
+      "<p class=\"book-swipe-footer-hint\">화면을 좌우로 밀거나 아래 버튼으로 다음 쪽을 넘길 수 있습니다</p>" +
+      (state.returnToQuestion && (curMeta.key === "scripture" || curMeta.key === "commentary")
+        ? "<button type=\"button\" class=\"floating-return-q-btn\" data-book-page=\"3\" data-flip-dir=\"next\">✍️ 묵상으로 돌아가기 →</button>"
+        : "")
+    );
+  }
+
+  function render() {
+    var root = document.getElementById("appRoot");
+    if (!root || !state.data) return;
+
+    if (state.currentView === "reading" && state.currentDate && state.readingsByDate[state.currentDate]) {
+      root.innerHTML = renderReading();
+    } else {
+      root.innerHTML = renderHome();
+    }
+    bindViewEvents();
+  }
+
+  function bindViewEvents() {
+    var root = document.getElementById("appRoot");
+    if (!root) return;
+
+    root.querySelectorAll("[data-open-date]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        navigateToDate(btn.getAttribute("data-open-date"));
+      });
+    });
+
+    root.querySelectorAll("[data-book-filter]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.bookFilter = btn.getAttribute("data-book-filter");
+        render();
+      });
+    });
+
+    root.querySelectorAll("[data-open-overview]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        openOverviewModal(Number(btn.getAttribute("data-open-overview")));
+      });
+    });
+
+    var scrollArch = document.getElementById("scrollToArchiveBtn");
+    if (scrollArch) {
+      scrollArch.addEventListener("click", function () {
+        var sec = document.getElementById("archiveSection");
+        if (sec) sec.scrollIntoView({ behavior: "smooth" });
+      });
+    }
+
+    var copyBtn = document.getElementById("copySiteUrlBtn");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        var url = (cfg.siteOriginUrl && cfg.siteOriginUrl.trim()) || window.location.href;
+        copyToClipboard(url);
+      });
+    }
+
+    var backBtn = document.getElementById("backHomeBtn");
+    if (backBtn) {
+      backBtn.addEventListener("click", function () { navigateToHome(false); });
+    }
+
+    var bottomHomeBtn = document.getElementById("bottomHomeBtn");
+    if (bottomHomeBtn) {
+      bottomHomeBtn.addEventListener("click", function () { navigateToHome(true); });
+    }
+
+    var shareBtn = document.getElementById("shareCurrentBtn");
+    if (shareBtn) {
+      shareBtn.addEventListener("click", function () {
+        var base = (cfg.siteOriginUrl && cfg.siteOriginUrl.trim()) || (window.location.origin + window.location.pathname);
+        var link = base.replace(/\/$/, "") + "/#/" + state.currentDate;
+        copyToClipboard(link);
+      });
+    }
+
+    root.querySelectorAll("[data-font-size]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.fontSize = btn.getAttribute("data-font-size");
+        lsSet("qt_font_size", state.fontSize);
+        applyTypography();
+        render();
+      });
+    });
+
+    var serifBtn = document.getElementById("toggleSerifBtn");
+    if (serifBtn) {
+      serifBtn.addEventListener("click", function () {
+        state.serifMode = !state.serifMode;
+        lsSet("qt_serif_mode", state.serifMode ? "1" : "0");
+        applyTypography();
+        render();
+      });
+    }
+
+    root.querySelectorAll("[data-book-page]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var idx = parseInt(btn.getAttribute("data-book-page"), 10);
+        var dir = btn.getAttribute("data-flip-dir") || null;
+        if (btn.getAttribute("data-from-question") === "1" || (state.bookPage === 3 && (idx === 1 || idx === 2))) {
+          state.returnToQuestion = true;
+        } else if (idx === 3 || idx === 0 || idx === 4) {
+          state.returnToQuestion = false;
+        }
+        goToBookPage(idx, dir);
+      });
+    });
+
+    root.querySelectorAll("[data-jump-target]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var targetId = btn.getAttribute("data-jump-target");
+        // block-c1 -> 해설(index 2), block-p1 -> 본문(index 1)
+        if (targetId && targetId.indexOf("block-c") === 0) {
+          goToBookPage(2, "next", targetId);
+        } else if (targetId && targetId.indexOf("block-p") === 0) {
+          goToBookPage(1, "prev", targetId);
+        }
+      });
+    });
+
+    // 만약 본문↔해설 왕복 이동으로 넘어온 경우 해당 단락으로 스크롤 + 하이라이트
+    if (state.pendingJumpId) {
+      var pid = state.pendingJumpId;
+      state.pendingJumpId = null;
+      setTimeout(function () {
+        var targetEl = document.getElementById(pid);
+        if (!targetEl) return;
+        targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        targetEl.classList.remove("jump-highlight");
+        void targetEl.offsetWidth;
+        targetEl.classList.add("jump-highlight");
+        setTimeout(function () { targetEl.classList.remove("jump-highlight"); }, 1700);
+      }, 60);
+    }
+
+    // 모바일 좌우 스와이프로 오늘 큐티 내부 책장 넘기기
+    var sheetEl = document.getElementById("bookPageSheet");
+    if (sheetEl) {
+      var touchStartX = 0, touchStartY = 0, touchInsideInput = false;
+      sheetEl.addEventListener("touchstart", function (e) {
+        if (!e.touches || e.touches.length !== 1) return;
+        var tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : "";
+        touchInsideInput = (tag === "TEXTAREA" || tag === "INPUT");
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      sheetEl.addEventListener("touchend", function (e) {
+        if (touchInsideInput || !e.changedTouches || e.changedTouches.length !== 1) return;
+        var dx = e.changedTouches[0].clientX - touchStartX;
+        var dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          var reading = state.readingsByDate[state.currentDate];
+          var pages = getBookPagesMeta(reading);
+          if (dx < 0 && state.bookPage < pages.length - 1) {
+            goToBookPage(state.bookPage + 1, "next");
+          } else if (dx > 0 && state.bookPage > 0) {
+            goToBookPage(state.bookPage - 1, "prev");
+          }
+        }
+      }, { passive: true });
+    }
+
+    root.querySelectorAll(".question-textarea").forEach(function (ta) {
+      ta.addEventListener("input", function () {
+        var qId = ta.getAttribute("data-qid");
+        lsSet(getNoteKey(state.currentDate, qId), ta.value);
+        var st = document.getElementById("status-" + qId);
+        if (st) {
+          st.textContent = ta.value.trim() ? "방금 자동 저장됨 ✓" : "입력 시 자동 저장";
+        }
+      });
+    });
+  }
+
+  async function loadReadings() {
+    if (window.EMBEDDED_QT_DATA) {
+      return window.EMBEDDED_QT_DATA;
+    }
+    var res = await fetch("./readings.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error("원고 파일을 불러오지 못했습니다.");
+    return await res.json();
+  }
+
+  async function init() {
+    var iconImg = document.getElementById("brandIconImg");
+    if (iconImg) iconImg.src = ICON_IMG_SRC;
+
+    var chEl = document.getElementById("headerChurchName");
+    var stEl = document.getElementById("headerSiteName");
+    if (chEl && cfg.churchName) chEl.textContent = cfg.churchName;
+    if (stEl && cfg.siteName) stEl.textContent = cfg.siteName;
+
+    state.fontSize = lsGet("qt_font_size") || "md";
+    state.serifMode = lsGet("qt_serif_mode") === "1";
+    applyTypography();
+
+    document.getElementById("brandHomeBtn").addEventListener("click", function () { navigateToHome(false); });
+    document.getElementById("headerArchiveBtn").addEventListener("click", function () { navigateToHome(true); });
+    document.getElementById("closeOverviewBtn").addEventListener("click", closeOverviewModal);
+    document.getElementById("overviewModal").addEventListener("click", function (e) {
+      if (e.target.id === "overviewModal") closeOverviewModal();
+    });
+
+        document.addEventListener("keydown", function (e) {
+      var ovModal = document.getElementById("overviewModal");
+      if (ovModal && ovModal.classList.contains("open")) {
+        if (e.key === "Escape") { closeOverviewModal(); return; }
+        if (e.key === "ArrowRight") { goToOverviewPage(state.overviewPage + 1, "next"); return; }
+        if (e.key === "ArrowLeft") { goToOverviewPage(state.overviewPage - 1, "prev"); return; }
+        return;
+      }
+      if (state.currentView !== "reading") return;
+      var tag = (document.activeElement && document.activeElement.tagName) ? document.activeElement.tagName.toUpperCase() : "";
+      if (tag === "TEXTAREA" || tag === "INPUT") return;
+      var reading = state.readingsByDate[state.currentDate];
+      var pages = getBookPagesMeta(reading);
+      if (e.key === "ArrowRight" && state.bookPage < pages.length - 1) {
+        goToBookPage(state.bookPage + 1, "next");
+      } else if (e.key === "ArrowLeft" && state.bookPage > 0) {
+        goToBookPage(state.bookPage - 1, "prev");
+      }
+    });
+
+    window.addEventListener("hashchange", function () {
+      var hashDate = getHashDate();
+      if (hashDate && state.readingsByDate[hashDate]) {
+        state.currentView = "reading";
+        state.currentDate = hashDate;
+        state.bookPage = 0;
+        state.flipDir = null;
+        lsSet("qt_last_date::" + SITE_ID, hashDate);
+        render();
+        window.scrollTo({ top: 0, behavior: "instant" });
+      } else if (!hashDate && state.currentView !== "home") {
+        state.currentView = "home";
+        state.currentDate = null;
+        render();
+      }
+    });
+
+    try {
+      state.data = await loadReadings();
+      state.readingsByDate = {};
+      state.sortedDates = [];
+      (state.data.readings || []).forEach(function (r) {
+        state.readingsByDate[r.date] = r;
+        state.sortedDates.push(r.date);
+      });
+      state.sortedDates.sort();
+
+      // 시작 시 무조건 메인화면부터 시작
+      state.currentView = "home";
+      state.currentDate = null;
+      state.bookPage = 0;
+      state.flipDir = null;
+      state.returnToQuestion = false;
+      try {
+        if (window.location.hash) {
+          window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+      } catch (e) { /* noop */ }
+
+      render();
+    } catch (err) {
+      document.getElementById("appRoot").innerHTML =
+        "<div class=\"card\" style=\"text-align:center; padding:36px 20px;\">" +
+          "<p style=\"font-weight:700; color:#B5382A; margin:0 0 8px;\">원고를 불러오지 못했습니다.</p>" +
+          "<p style=\"font-size:14px; color:var(--text-secondary); margin:0;\">잠시 후 새로고침해 주세요.</p>" +
+        "</div>";
+    }
+
+    if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "localhost")) {
+      navigator.serviceWorker.register("./sw.js").catch(function () { /* ignore */ });
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+
+  (function setupPwaInstall() {
+    var deferredPrompt = null;
+    var ua = navigator.userAgent || "";
+    var isStandalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+    var isKakao = /KAKAOTALK/i.test(ua);
+    var isIOS = /iPhone|iPad|iPod/i.test(ua);
+    var isAndroid = /Android/i.test(ua);
+    var banner = document.getElementById("installBanner");
+    var titleEl = document.getElementById("installBannerTitle");
+    var subEl = document.getElementById("installBannerSub");
+    var installBtn = document.getElementById("installAppBtn");
+    var dismissBtn = document.getElementById("dismissInstallBtn");
+    var modal = document.getElementById("installModal");
+    var modalDesc = document.getElementById("installModalDesc");
+    var modalSteps = document.getElementById("installModalSteps");
+    var modalActions = document.getElementById("installModalActions");
+    var closeModalBtn = document.getElementById("closeInstallModalBtn");
+    if (isStandalone || !banner || !installBtn) return;
+
+    function openExternalFromKakao() {
+      window.location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(window.location.href);
+    }
+    function showInstallGuideModal() {
+      if (!modal) return;
+      if (isKakao) {
+        modalDesc.textContent = "카카오톡 안에서는 앱 설치 버튼이 제한됩니다. 외부 브라우저로 열면 바로 설치할 수 있어요.";
+        modalSteps.innerHTML =
+          '<div class="install-step-card"><strong>1. 외부 브라우저로 열기</strong>아래 버튼을 누르거나 메뉴에서 <b>다른 브라우저로 열기</b>를 선택하세요.</div>' +
+          '<div class="install-step-card"><strong>2. 앱 설치 / 홈 화면에 추가</strong>Chrome은 상단 <b>바로 설치</b>, Safari는 공유(□↑) → <b>홈 화면에 추가</b>를 누르세요.</div>';
+        modalActions.innerHTML = '<button type="button" id="modalOpenExtBtn" class="btn-brand">외부 브라우저로 열기</button>';
+        var eb = document.getElementById("modalOpenExtBtn");
+        if (eb) eb.addEventListener("click", openExternalFromKakao);
+      } else if (isIOS) {
+        modalDesc.textContent = "아이폰(Safari)은 아래 두 번의 터치로 홈 화면에 앱처럼 추가할 수 있습니다.";
+        modalSteps.innerHTML =
+          '<div class="install-step-card"><strong>1단계. 공유 버튼 누르기</strong>화면 맨 아래 가운데의 <b>공유 버튼 (□↑)</b>을 누르세요.</div>' +
+          '<div class="install-step-card"><strong>2단계. 홈 화면에 추가</strong>메뉴에서 <b>홈 화면에 추가</b> → 오른쪽 위 <b>추가</b>를 누르세요.</div>';
+        modalActions.innerHTML = '<button type="button" id="modalDoneBtn" class="btn-brand">확인했어요</button>';
+        var db = document.getElementById("modalDoneBtn");
+        if (db) db.addEventListener("click", function () { modal.classList.remove("open"); });
+      } else {
+        modalDesc.textContent = "브라우저 메뉴에서 홈 화면에 추가하면 앱처럼 바로 열 수 있습니다.";
+        modalSteps.innerHTML =
+          '<div class="install-step-card"><strong>안드로이드 (Chrome)</strong>오른쪽 위 메뉴(⋮) → <b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 누르세요.</div>' +
+          '<div class="install-step-card"><strong>PC (Chrome / Edge)</strong>주소창 오른쪽 끝의 <b>설치 아이콘(⊕)</b>을 누르세요.</div>';
+        modalActions.innerHTML = '<button type="button" id="modalDoneBtn" class="btn-brand">확인했어요</button>';
+        var db2 = document.getElementById("modalDoneBtn");
+        if (db2) db2.addEventListener("click", function () { modal.classList.remove("open"); });
+      }
+      modal.classList.add("open");
+    }
+
+    if (isKakao) {
+      titleEl.textContent = "📲 암미Q.T 앱으로 설치하려면 외부 브라우저로 여세요";
+      subEl.textContent = "아래 버튼을 누르면 Chrome/Safari로 바로 이동합니다";
+      installBtn.textContent = "브라우저로 열기";
+      banner.classList.add("visible");
+    } else if (isIOS) {
+      titleEl.textContent = "📲 아이폰 홈 화면에 암미Q.T 앱 추가하기";
+      subEl.textContent = "터치 두 번으로 바탕화면에서 바로 열 수 있습니다";
+      installBtn.textContent = "추가 방법";
+      banner.classList.add("visible");
+    } else {
+      titleEl.textContent = "📲 암미Q.T 앱을 홈 화면에 바로 설치하세요";
+      subEl.textContent = "설치하면 앱처럼 아이콘을 눌러 매일 바로 열 수 있습니다";
+      installBtn.textContent = "앱 설치";
+      banner.classList.add("visible");
+    }
+
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      titleEl.textContent = "📲 암미Q.T 앱 바로 설치하기";
+      subEl.textContent = "버튼을 누르면 바로 홈 화면에 설치됩니다";
+      installBtn.textContent = "바로 설치";
+      banner.classList.add("visible");
+    });
+    window.addEventListener("appinstalled", function () {
+      deferredPrompt = null;
+      banner.classList.remove("visible");
+    });
+    installBtn.addEventListener("click", async function () {
+      if (isKakao && isAndroid) { openExternalFromKakao(); return; }
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        try {
+          var choice = await deferredPrompt.userChoice;
+          if (choice && choice.outcome === "accepted") banner.classList.remove("visible");
+        } catch (err) {}
+        deferredPrompt = null;
+      } else {
+        showInstallGuideModal();
+      }
+    });
+    if (dismissBtn) dismissBtn.addEventListener("click", function () { banner.classList.remove("visible"); });
+    if (closeModalBtn) closeModalBtn.addEventListener("click", function () { modal.classList.remove("open"); });
+    if (modal) modal.addEventListener("click", function (e) { if (e.target === modal) modal.classList.remove("open"); });
+  })();
+
+})();
+
+</script>
+</body>
+</html>
