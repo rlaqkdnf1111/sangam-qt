@@ -1028,7 +1028,8 @@ body {
 
       try {
         var sha = null;
-        var getRes = await fetch(apiUrl + "?ref=" + DEFAULT_BRANCH, {
+        var getRes = await fetch(apiUrl + "?ref=" + DEFAULT_BRANCH + "&_t=" + Date.now(), {
+          cache: "no-store",
           headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" }
         });
         if (getRes.ok) {
@@ -1386,13 +1387,16 @@ body {
       });
 
       try {
-        if (window.EMBEDDED_ADMIN_DATA) {
-          state.data = ensureDataShape(window.EMBEDDED_ADMIN_DATA);
-        } else {
-          var res = await fetch("./readings.json", { cache: "no-cache" });
-          if (!res.ok) throw new Error("load failed");
-          state.data = ensureDataShape(await res.json());
+        var loaded = null;
+        try {
+          var res = await fetch("./readings.json?t=" + Date.now(), { cache: "no-store" });
+          if (res.ok) loaded = await res.json();
+        } catch (fetchErr) {}
+        if (!loaded && window.EMBEDDED_ADMIN_DATA) {
+          loaded = window.EMBEDDED_ADMIN_DATA;
         }
+        if (!loaded) throw new Error("load failed");
+        state.data = ensureDataShape(loaded);
         render();
       } catch (err) {
         state.data = ensureDataShape({});
