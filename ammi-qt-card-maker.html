@@ -1075,7 +1075,7 @@
     }
 
     const STORAGE_KEY = 'ammi_qt_essaybook_v2';
-    const REMOTE_SIG_KEY = 'ammi_qt_remote_sig_v2';
+    const REMOTE_SIG_KEY = 'ammi_qt_remote_sig_v3';
 
     let state = {
       days: JSON.parse(JSON.stringify(DEFAULT_DAYS)),
@@ -1122,46 +1122,248 @@
         : 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#f2ede6] text-[#7a7168]';
     }
 
+    function splitTwoLines(text) {
+      const clean = (text || '').trim().replace(/\s+/g, ' ');
+      if (!clean || clean.includes('\n')) return clean;
+      const words = clean.split(' ');
+      if (words.length <= 2) return clean;
+      const half = Math.ceil(clean.length / 2);
+      let bestIdx = Math.floor(words.length / 2);
+      let bestDiff = Infinity;
+      let acc = 0;
+      for (let i = 0; i < words.length - 1; i++) {
+        acc += words[i].length + (i > 0 ? 1 : 0);
+        const diff = Math.abs(acc - half);
+        if (diff < bestDiff) {
+          bestDiff = diff;
+          bestIdx = i + 1;
+        }
+      }
+      return words.slice(0, bestIdx).join(' ') + '\n' + words.slice(bestIdx).join(' ');
+    }
+
+    function pickSlidePhotosForText(text, dayIdx) {
+      const t = text || '';
+      const pool = [];
+      if (/성전|향단|제사|회당|분향|예배/.test(t)) pool.push('incense');
+      if (/바다|강|물|호수|배|풍랑|그물/.test(t)) pool.push('sea');
+      if (/광야|길|산|여정|떠나/.test(t)) pool.push('illust');
+      if (/새벽|빛|아침|소망|평안/.test(t)) pool.push('dawn_path');
+      if (/가정|집|일터|일상|마을|식사/.test(t)) pool.push('courtyard');
+      if (/구유|밤|별|탄생/.test(t)) pool.push('manger');
+      if (/나무|밭|씨|숲|들판/.test(t)) pool.push('forest');
+      if (/손|고치|치유|기도|말씀/.test(t)) pool.push('desk');
+      if (/창|기다림|고요|마음/.test(t)) pool.push('window');
+      if (/노동|수고|순종|섬김/.test(t)) pool.push('workshop');
+      const fallback = ['dawn_path', 'window', 'illust', 'desk', 'courtyard', 'forest', 'sea', 'incense'];
+      const rotated = fallback.slice(dayIdx % fallback.length).concat(fallback.slice(0, dayIdx % fallback.length));
+      for (const k of rotated) {
+        if (!pool.includes(k)) pool.push(k);
+        if (pool.length >= 4) break;
+      }
+      return pool.slice(0, 4);
+    }
+
+    function formatPassageRef(ref) {
+      if (!ref) return '';
+      return ref.replace(/(\d+)\s*장\s*(\d+(?:[-–]\d+)?)\s*절?/, '$1:$2').trim();
+    }
+
+    function extractChapterNum(ref) {
+      const m = (ref || '').match(/(\d+)\s*장/);
+      return m ? m[1] : '';
+    }
+
+    function pickKeyVerse(reading) {
+      const sections = Array.isArray(reading.scripture) ? reading.scripture : [];
+      const allVerses = [];
+      sections.forEach((sec) => {
+        if (Array.isArray(sec.verses)) {
+          sec.verses.forEach((v) => {
+            if (v && v.text) allVerses.push({ num: String(v.num || '').trim(), text: String(v.text).trim() });
+          });
+        }
+      });
+      if (allVerses.length === 0) {
+        return { verse: '“오늘의 말씀을 마음 깊이 새깁니다”', verseRef: formatPassageRef(reading.reference) };
+      }
+      const candidates = allVerses.filter(v => v.text.length >= 22 && v.text.length <= 72);
+      const chosen = candidates.length > 0
+        ? candidates[Math.min(Math.floor(candidates.length / 2), candidates.length - 1)]
+        : allVerses[Math.min(Math.floor(allVerses.length / 2), allVerses.length - 1)];
+      let text = chosen.text;
+      if (text.length > 78) {
+        const cut = text.lastIndexOf(' ', 74);
+        text = (cut > 30 ? text.slice(0, cut) : text.slice(0, 74)) + '…';
+      }
+      const chap = extractChapterNum(reading.reference);
+      const refStr = reading.book && chap && chosen.num
+        ? `${reading.book} ${chap}:${chosen.num}`
+        : formatPassageRef(reading.reference);
+      return { verse: `“${splitTwoLines(text)}”`, verseRef: refStr };
+    }
+
+    function trimToSentences(text, maxChars) {
+      const clean = (text || '').replace(/\(\d+:\d+[–-]\d+\)/g, '').replace(/\s+/g, ' ').trim();
+      if (clean.length <= maxChars) return clean;
+      const parts = clean.split(/(?<=[.?!])\s+/);
+      let out = '';
+      for (const p of parts) {
+        if ((out + ' ' + p).trim().length <= maxChars) {
+          out = (out + ' ' + p).trim();
+        } else {
+          break;
+        }
+      }
+      if (out) return out;
+      const cut = clean.lastIndexOf(' ', maxChars - 1);
+      return (cut > 20 ? clean.slice(0, cut) : clean.slice(0, maxChars - 1)) + '…';
+    }
+
+    function convertReadingToCard(r, idx) {
+      const dateStr = r.date || `day-${idx + 1}`;
+      let displayDate = r.dateLabel || dateStr;
+      let shortLabel = `Day ${idx + 1}`;
+      const dm = (r.dateLabel || '').match(/(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일\s*\(([^)]+)\)/);
+      if (dm) {
+        const mm = String(dm[2]).padStart(2, '0');
+        const dd = String(dm[3]).padStart(2, '0');
+        const dow = dm[4] === '일' ? '주일' : dm[4];
+        displayDate = `${dm[1]}.${mm}.${dd} (${dow})`;
+        shortLabel = `${parseInt(dm[2], 10)}/${parseInt(dm[3], 10)} ${dow}`;
+      } else if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+        const [yy, mm, dd] = dateStr.split('-');
+        displayDate = `${yy}.${mm}.${dd}`;
+        shortLabel = `${parseInt(mm, 10)}/${parseInt(dd, 10)}`;
+      }
+
+      const headline = (r.commentaryHeadline || r.reference || '').trim();
+      const { verse, verseRef } = pickKeyVerse(r);
+
+      const flowList = Array.isArray(r.flow) ? r.flow : [];
+      const commList = Array.isArray(r.commentary) ? r.commentary : [];
+      const p1 = trimToSentences(flowList[1] || flowList[0] || '', 110);
+      let appPara = '';
+      for (const c of commList) {
+        if (Array.isArray(c.paragraphs) && c.paragraphs.length >= 2) {
+          appPara = trimToSentences(c.paragraphs[1], 115);
+          break;
+        }
+      }
+      if (!appPara && commList[0] && Array.isArray(commList[0].paragraphs) && commList[0].paragraphs[0]) {
+        appPara = trimToSentences(commList[0].paragraphs[0], 115);
+      }
+      const devotion = [p1, appPara].filter(Boolean).join('\n\n') || headline;
+
+      const qArr = Array.isArray(r.questions) ? r.questions : [];
+      const question = qArr[0] && qArr[0].text
+        ? trimToSentences(qArr[0].text, 95)
+        : '오늘 말씀을 통해 마음에 남는 한 가지는 무엇인가요?';
+
+      const prayer = trimToSentences(r.prayer || '오늘도 주님의 말씀과 함께 평안히 걷게 하옵소서. 아멘.', 110);
+
+      return {
+        id: dateStr,
+        shortLabel,
+        date: displayDate,
+        passage: formatPassageRef(r.reference || ''),
+        slidePhotos: pickSlidePhotosForText(`${headline} ${devotion} ${verse}`, idx),
+        coverCopy: splitTwoLines(headline),
+        coverSub: headline,
+        verse,
+        verseRef,
+        devotion,
+        question,
+        prayer
+      };
+    }
+
     async function syncFromRemoteJson(forceReplace) {
       if (!window.location || !window.location.protocol || !window.location.protocol.startsWith('http')) {
         updateSyncBadge(`${state.days.length}일 내장`, false);
-        if (forceReplace) showToast('GitHub Pages 웹 주소에서 열면 qt-cards.json을 자동으로 불러옵니다.');
+        if (forceReplace) showToast('GitHub Pages 웹 주소에서 열면 큐티앱(readings.json)과 자동 연동됩니다.');
         return;
       }
+
+      let readingsObj = null;
+      let customCardsArr = null;
+      const ts = Date.now();
+
       try {
-        const res = await fetch(`./qt-cards.json?t=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        if (!Array.isArray(data) || data.length === 0) throw new Error('empty');
-        const normalized = normalizeDayList(data);
-        const remoteSig = JSON.stringify(normalized);
-        let prevSig = null;
+        const rRes = await fetch(`./readings.json?t=${ts}`, { cache: 'no-store' });
+        if (rRes.ok) {
+          const parsed = await rRes.json();
+          if (parsed && Array.isArray(parsed.readings) && parsed.readings.length > 0) {
+            readingsObj = parsed;
+          }
+        }
+      } catch (e) {
+        // readings.json unavailable
+      }
+
+      try {
+        const cRes = await fetch(`./qt-cards.json?t=${ts}`, { cache: 'no-store' });
+        if (cRes.ok) {
+          const parsed = await cRes.json();
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            customCardsArr = normalizeDayList(parsed);
+          }
+        }
+      } catch (e) {
+        // qt-cards.json unavailable
+      }
+
+      let mergedDays = null;
+      let badgeLabel = '';
+
+      if (readingsObj) {
+        const customMap = new Map();
+        if (customCardsArr) {
+          customCardsArr.forEach(item => customMap.set(item.id, item));
+        }
+        mergedDays = readingsObj.readings.map((r, idx) => {
+          const converted = convertReadingToCard(r, idx);
+          return customMap.has(converted.id) ? customMap.get(converted.id) : converted;
+        });
+        if (readingsObj.churchName && typeof readingsObj.churchName === 'string') {
+          state.brand = readingsObj.churchName;
+        }
+        const periodTag = readingsObj.period ? `${readingsObj.period} ` : '';
+        badgeLabel = `큐티앱 연동 (${periodTag}${mergedDays.length}일)`;
+      } else if (customCardsArr) {
+        mergedDays = customCardsArr;
+        badgeLabel = `qt-cards.json (${mergedDays.length}일)`;
+      }
+
+      if (!mergedDays) {
+        updateSyncBadge(`${state.days.length}일 로컬`, false);
+        if (forceReplace) showToast('연동할 readings.json 또는 qt-cards.json을 찾지 못해 현재 데이터를 유지합니다.');
+        return;
+      }
+
+      const remoteSig = JSON.stringify(mergedDays);
+      let prevSig = null;
+      try {
+        prevSig = localStorage.getItem(REMOTE_SIG_KEY);
+      } catch (e) {
+        // ignore
+      }
+
+      if (forceReplace || remoteSig !== prevSig) {
+        state.days = mergedDays;
+        state.activeIndex = Math.min(state.activeIndex, state.days.length - 1);
         try {
-          prevSig = localStorage.getItem(REMOTE_SIG_KEY);
+          localStorage.setItem(REMOTE_SIG_KEY, remoteSig);
         } catch (e) {
           // ignore
         }
-        if (forceReplace || remoteSig !== prevSig) {
-          state.days = normalized;
-          state.activeIndex = Math.min(state.activeIndex, state.days.length - 1);
-          try {
-            localStorage.setItem(REMOTE_SIG_KEY, remoteSig);
-          } catch (e) {
-            // ignore
-          }
-          saveState();
-          renderDayTabs();
-          syncFormWithActiveDay();
-          renderAllCanvases();
-          showToast(`qt-cards.json 최신 데이터(${state.days.length}일)를 반영했습니다.`);
-        }
-        updateSyncBadge(`qt-cards.json 연동 (${state.days.length}일)`, true);
-      } catch (err) {
-        updateSyncBadge(`${state.days.length}일 로컬`, false);
-        if (forceReplace) {
-          showToast('같은 폴더에 qt-cards.json 파일이 없어 현재 데이터를 유지합니다.');
-        }
+        saveState();
+        renderDayTabs();
+        syncFormWithActiveDay();
+        renderAllCanvases();
+        showToast(`${badgeLabel} 최신 데이터를 불러왔습니다.`);
       }
+      updateSyncBadge(badgeLabel, true);
     }
 
     function loadState() {
