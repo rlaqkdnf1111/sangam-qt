@@ -9782,42 +9782,86 @@ window.QT_CONFIG = {
     var installBtn = document.getElementById("installAppBtn");
     var dismissBtn = document.getElementById("dismissInstallBtn");
     var modal = document.getElementById("installModal");
+    var modalTitle = document.getElementById("installModalTitle");
     var modalDesc = document.getElementById("installModalDesc");
     var modalSteps = document.getElementById("installModalSteps");
     var modalActions = document.getElementById("installModalActions");
     var closeModalBtn = document.getElementById("closeInstallModalBtn");
+    var HIDE_KEY = "ammi_qt_install_popup_hide_until";
     if (isStandalone || !banner || !installBtn) return;
 
+    function isPopupSnoozed() {
+      try {
+        var until = parseInt(localStorage.getItem(HIDE_KEY) || "0", 10);
+        return until && Date.now() < until;
+      } catch (e) { return false; }
+    }
+    function snoozePopupOneDay() {
+      try { localStorage.setItem(HIDE_KEY, String(Date.now() + 24 * 60 * 60 * 1000)); } catch (e) {}
+      if (modal) modal.classList.remove("open");
+    }
     function openExternalFromKakao() {
       window.location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(window.location.href);
     }
-    function showInstallGuideModal() {
+    async function triggerNativeInstall() {
+      if (!deferredPrompt) return false;
+      deferredPrompt.prompt();
+      try {
+        var choice = await deferredPrompt.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          banner.classList.remove("visible");
+          if (modal) modal.classList.remove("open");
+        }
+      } catch (err) {}
+      deferredPrompt = null;
+      return true;
+    }
+
+    function renderInstallModalContent() {
       if (!modal) return;
+      if (modalTitle) modalTitle.textContent = "📲 암미Q.T 앱 다운로드";
+      var snoozeBtnHtml = '<button type="button" id="modalSnoozeBtn" class="btn-outline" style="min-height:42px;">오늘 하루 보지 않기</button>';
+
       if (isKakao) {
-        modalDesc.textContent = "카카오톡 안에서는 앱 설치 버튼이 제한됩니다. 외부 브라우저로 열면 바로 설치할 수 있어요.";
+        modalDesc.textContent = "카카오톡 안에서는 앱 다운로드 버튼이 제한됩니다. 외부 브라우저로 열면 홈 화면에 바로 설치할 수 있어요.";
         modalSteps.innerHTML =
           '<div class="install-step-card"><strong>1. 외부 브라우저로 열기</strong>아래 버튼을 누르거나 메뉴에서 <b>다른 브라우저로 열기</b>를 선택하세요.</div>' +
-          '<div class="install-step-card"><strong>2. 앱 설치 / 홈 화면에 추가</strong>Chrome은 상단 <b>바로 설치</b>, Safari는 공유(□↑) → <b>홈 화면에 추가</b>를 누르세요.</div>';
-        modalActions.innerHTML = '<button type="button" id="modalOpenExtBtn" class="btn-brand">외부 브라우저로 열기</button>';
+          '<div class="install-step-card"><strong>2. 앱 설치 / 홈 화면에 추가</strong>Chrome은 <b>지금 바로 설치</b>, Safari는 공유(□↑) → <b>홈 화면에 추가</b>를 누르세요.</div>';
+        modalActions.innerHTML = snoozeBtnHtml + '<button type="button" id="modalOpenExtBtn" class="btn-brand">외부 브라우저로 열기</button>';
         var eb = document.getElementById("modalOpenExtBtn");
         if (eb) eb.addEventListener("click", openExternalFromKakao);
+      } else if (deferredPrompt) {
+        modalDesc.textContent = "암미Q.T 앱을 홈 화면에 설치하면 아이콘을 눌러 매일 말씀 묵상을 앱처럼 편하게 열 수 있습니다.";
+        modalSteps.innerHTML =
+          '<div class="install-step-card"><strong>원클릭 간편 설치</strong>별도 앱스토어 이동 없이 아래 버튼을 누르면 바로 홈 화면에 추가됩니다.</div>';
+        modalActions.innerHTML = snoozeBtnHtml + '<button type="button" id="modalNativeInstallBtn" class="btn-brand">📲 지금 바로 앱 설치</button>';
+        var nb = document.getElementById("modalNativeInstallBtn");
+        if (nb) nb.addEventListener("click", function () { triggerNativeInstall(); });
       } else if (isIOS) {
-        modalDesc.textContent = "아이폰(Safari)은 아래 두 번의 터치로 홈 화면에 앱처럼 추가할 수 있습니다.";
+        modalDesc.textContent = "아이폰(Safari)은 아래 두 번의 터치로 홈 화면에 앱처럼 다운로드할 수 있습니다.";
         modalSteps.innerHTML =
           '<div class="install-step-card"><strong>1단계. 공유 버튼 누르기</strong>화면 맨 아래 가운데의 <b>공유 버튼 (□↑)</b>을 누르세요.</div>' +
           '<div class="install-step-card"><strong>2단계. 홈 화면에 추가</strong>메뉴에서 <b>홈 화면에 추가</b> → 오른쪽 위 <b>추가</b>를 누르세요.</div>';
-        modalActions.innerHTML = '<button type="button" id="modalDoneBtn" class="btn-brand">확인했어요</button>';
+        modalActions.innerHTML = snoozeBtnHtml + '<button type="button" id="modalDoneBtn" class="btn-brand">확인했어요</button>';
         var db = document.getElementById("modalDoneBtn");
         if (db) db.addEventListener("click", function () { modal.classList.remove("open"); });
       } else {
-        modalDesc.textContent = "브라우저 메뉴에서 홈 화면에 추가하면 앱처럼 바로 열 수 있습니다.";
+        modalDesc.textContent = "암미Q.T 앱을 홈 화면에 추가하면 매일 아이콘을 눌러 앱처럼 바로 열 수 있습니다.";
         modalSteps.innerHTML =
           '<div class="install-step-card"><strong>안드로이드 (Chrome)</strong>오른쪽 위 메뉴(⋮) → <b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 누르세요.</div>' +
           '<div class="install-step-card"><strong>PC (Chrome / Edge)</strong>주소창 오른쪽 끝의 <b>설치 아이콘(⊕)</b>을 누르세요.</div>';
-        modalActions.innerHTML = '<button type="button" id="modalDoneBtn" class="btn-brand">확인했어요</button>';
+        modalActions.innerHTML = snoozeBtnHtml + '<button type="button" id="modalDoneBtn" class="btn-brand">확인했어요</button>';
         var db2 = document.getElementById("modalDoneBtn");
         if (db2) db2.addEventListener("click", function () { modal.classList.remove("open"); });
       }
+
+      var sb = document.getElementById("modalSnoozeBtn");
+      if (sb) sb.addEventListener("click", snoozePopupOneDay);
+    }
+
+    function showInstallGuideModal() {
+      if (!modal) return;
+      renderInstallModalContent();
       modal.classList.add("open");
     }
 
@@ -9845,20 +9889,19 @@ window.QT_CONFIG = {
       subEl.textContent = "버튼을 누르면 바로 홈 화면에 설치됩니다";
       installBtn.textContent = "바로 설치";
       banner.classList.add("visible");
+      if (modal && modal.classList.contains("open")) {
+        renderInstallModalContent();
+      }
     });
     window.addEventListener("appinstalled", function () {
       deferredPrompt = null;
       banner.classList.remove("visible");
+      if (modal) modal.classList.remove("open");
     });
     installBtn.addEventListener("click", async function () {
       if (isKakao && isAndroid) { openExternalFromKakao(); return; }
       if (deferredPrompt) {
-        deferredPrompt.prompt();
-        try {
-          var choice = await deferredPrompt.userChoice;
-          if (choice && choice.outcome === "accepted") banner.classList.remove("visible");
-        } catch (err) {}
-        deferredPrompt = null;
+        await triggerNativeInstall();
       } else {
         showInstallGuideModal();
       }
@@ -9866,6 +9909,15 @@ window.QT_CONFIG = {
     if (dismissBtn) dismissBtn.addEventListener("click", function () { banner.classList.remove("visible"); });
     if (closeModalBtn) closeModalBtn.addEventListener("click", function () { modal.classList.remove("open"); });
     if (modal) modal.addEventListener("click", function (e) { if (e.target === modal) modal.classList.remove("open"); });
+
+    // 앱이 아직 설치되지 않은 일반 브라우저 방문 시 자동으로 다운로드 팝업 표시
+    if (!isPopupSnoozed()) {
+      setTimeout(function () {
+        if (!isStandalone && !isPopupSnoozed()) {
+          showInstallGuideModal();
+        }
+      }, 700);
+    }
   })();
 
 })();
