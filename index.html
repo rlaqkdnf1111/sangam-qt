@@ -9236,7 +9236,7 @@ window.QT_CONFIG = {
       chapterTabsHtml +
       "<div class=\"book-stage\">" +
         "<article id=\"bookPageSheet\" class=\"book-page-sheet" + pageThemeClass + flipClass + "\">" +
-          "<div class=\"book-page-body\">" + pageBodyHtml + "</div>" +
+          "<div id=\"reading-body\" class=\"book-page-body\" data-page-id=\"qt-" + escHtml(reading.date) + "-" + escHtml(curMeta.key) + "\" data-memo-id=\"qt-" + escHtml(reading.date) + "\" data-reading-title=\"" + escHtml(reading.dateLabel + " · " + reading.reference) + "\">" + pageBodyHtml + "</div>" +
           bookBottomHtml +
         "</article>" +
       "</div>" +
@@ -9429,6 +9429,9 @@ window.QT_CONFIG = {
     }
     updateHeaderNotesBadge();
     bindViewEvents();
+    if (typeof window.__ammiReadingToolsRefresh === "function") {
+      window.__ammiReadingToolsRefresh();
+    }
   }
 
   function bindViewEvents() {
@@ -9617,7 +9620,7 @@ window.QT_CONFIG = {
         touchStartY = e.touches[0].clientY;
       }, { passive: true });
       sheetEl.addEventListener("touchend", function (e) {
-        if (touchInsideInput || !e.changedTouches || e.changedTouches.length !== 1) return;
+        if (touchInsideInput || window.__ammiTouchSelecting || (window.getSelection && window.getSelection().toString().trim()) || !e.changedTouches || e.changedTouches.length !== 1) return;
         var dx = e.changedTouches[0].clientX - touchStartX;
         var dy = e.changedTouches[0].clientY - touchStartY;
         if (Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(dy) * 1.5) {
@@ -9649,7 +9652,7 @@ window.QT_CONFIG = {
     try {
       var res = await fetch("./readings.json?t=" + Date.now(), { cache: "no-store" });
       if (res.ok) return await res.json();
-      } catch (e) {}
+    } catch (e) {}
     if (window.EMBEDDED_QT_DATA) {
       return window.EMBEDDED_QT_DATA;
     }
@@ -9925,5 +9928,581 @@ window.QT_CONFIG = {
 })();
 
 </script>
+
+<script>
+(() => {
+  'use strict';
+  if (window.__ammiReadingToolsInit) return;
+  window.__ammiReadingToolsInit = true;
+
+  const readerStyle = document.createElement('style');
+  readerStyle.textContent = `
+    #ammi-memo {
+      position: fixed;
+      z-index: 9980;
+      left: 16px;
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      max-width: calc(100vw - 32px);
+      text-align: left;
+      color: #1F2421;
+    }
+    #ammi-memo[hidden] { display: none !important; }
+    #ammi-memo > button {
+      background: #2F4F42;
+      color: #FFFFFF;
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 17px;
+      font: 700 14.5px/1.4 var(--font-sans, system-ui);
+      box-shadow: 0 4px 16px rgba(31, 36, 33, 0.22);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color 0.16s ease, transform 0.14s ease;
+    }
+    #ammi-memo > button:hover { background: #243F34; }
+    #ammi-memo.open {
+      width: 380px;
+      box-sizing: border-box;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: #FFFDF6;
+      border: 1px solid #E6DFD2;
+      box-shadow: 0 10px 32px rgba(31, 36, 33, 0.2);
+      bottom: calc(var(--keyboard, 0px) + 10px + env(safe-area-inset-bottom));
+      max-height: var(--available, 60vh);
+      overflow: auto;
+    }
+    #ammi-memo.open > button {
+      float: right;
+      background: #FAF2DF;
+      color: #6B572E;
+      box-shadow: none;
+      padding: 7px 13px;
+      min-height: 36px;
+      font-size: 13.5px;
+    }
+    #ammi-note strong {
+      display: block;
+      font-size: 14.5px;
+      line-height: 36px;
+      color: #2F4F42;
+      padding-right: 76px;
+      word-break: keep-all;
+    }
+    #ammi-note textarea {
+      display: block;
+      box-sizing: border-box;
+      width: 100%;
+      clear: both;
+      margin: 8px 0;
+      padding: 11px 13px;
+      min-height: 72px;
+      height: clamp(82px, 18vh, 180px);
+      background: #FFFFFF;
+      color: #1F2421;
+      border: 1px solid #D6CBB8;
+      border-radius: 12px;
+      font: 400 16px/1.65 var(--font-sans, system-ui);
+      resize: vertical;
+    }
+    #ammi-note textarea:focus {
+      border-color: #2F4F42;
+      box-shadow: 0 0 0 3px rgba(47, 79, 66, 0.14);
+      outline: none;
+    }
+    #ammi-note small {
+      display: block;
+      color: #6B572E;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .ammi-underline-tip {
+      font-size: 13px;
+      color: #6B572E;
+      background: #FAF6EC;
+      border: 1px solid #EDE3CE;
+      border-radius: 10px;
+      padding: 7px 12px;
+      margin: 0 0 14px;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+    .ammi-selection {
+      position: fixed;
+      width: max-content;
+      box-sizing: border-box;
+      z-index: 10001;
+      user-select: none;
+      -webkit-user-select: none;
+      background: #FFFFFF;
+      border: 1px solid #E6DFD2;
+      padding: 6px;
+      border-radius: 16px;
+      box-shadow: 0 6px 24px rgba(31, 36, 33, 0.22);
+    }
+    .ammi-selection:not([hidden]) {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .ammi-selection button {
+      border: 0;
+      border-radius: 11px;
+      background: #2F4F42;
+      color: #FFFFFF;
+      padding: 9px 13px;
+      white-space: nowrap;
+      font: 700 14px/1.2 var(--font-sans, system-ui);
+      min-height: 40px;
+      cursor: pointer;
+    }
+    .ammi-selection button + button {
+      background: #F4EFE6;
+      color: #1F2421;
+    }
+    .ammi-selection button:hover { opacity: 0.92; }
+    #reading-body .ammi-line {
+      text-decoration: underline 2.5px #D97724;
+      text-underline-offset: 0.24em;
+      background: rgba(217, 119, 36, 0.08);
+      border-radius: 3px;
+    }
+    #reading-body [data-pen-block] {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    body.ammi-memo-open #appRoot { padding-bottom: 280px; }
+    @media print { #ammi-memo, .ammi-selection, .ammi-underline-tip { display: none !important; } }
+  `;
+  document.head.append(readerStyle);
+
+  // Floating collapsible memo widget
+  const memo = document.createElement('aside');
+  memo.id = 'ammi-memo';
+  memo.hidden = true;
+  memo.setAttribute('aria-label', '본문 메모');
+  memo.innerHTML = `<button type="button" aria-expanded="false" aria-controls="ammi-note">✎ 메모</button>
+    <div id="ammi-note" hidden>
+      <strong></strong>
+      <textarea rows="4" aria-label="본문 메모 내용" placeholder="마음에 남은 말씀이나 질문을 적어 보세요."></textarea>
+      <small role="status"></small>
+    </div>`;
+  document.body.append(memo);
+
+  const toggle = memo.querySelector('button');
+  const note = memo.querySelector('textarea');
+  const box = note.parentElement;
+  const hint = memo.querySelector('small');
+
+  let memoKey = '';
+  const drafts = new Map();
+  const privateHint = '이 브라우저에만 자동 저장됩니다.';
+  const failedHint = '저장할 수 없습니다. 창을 닫기 전에 내용을 복사해 주세요.';
+
+  function positionMemo() {
+    const v = window.visualViewport;
+    if (!v || box.hidden) return;
+    memo.style.setProperty('--keyboard', Math.max(0, innerHeight - v.height - v.offsetTop) + 'px');
+    memo.style.setProperty('--available', Math.max(110, v.height - 36) + 'px');
+  }
+
+  function showMemo(open) {
+    box.hidden = !open;
+    memo.classList.toggle('open', open);
+    document.body.classList.toggle('ammi-memo-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? '접기 ⌄' : (note.value ? '✎ 내 메모' : '✎ 메모');
+    if (open) { positionMemo(); }
+    else note.blur();
+  }
+
+  toggle.onclick = () => showMemo(box.hidden);
+  memo.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !e.isComposing) { showMemo(false); toggle.focus(); }
+  });
+  window.visualViewport?.addEventListener('resize', positionMemo);
+  window.visualViewport?.addEventListener('scroll', positionMemo);
+
+  note.addEventListener('input', () => {
+    if (!memoKey) return;
+    try {
+      if (note.value) localStorage.setItem(memoKey, note.value);
+      else localStorage.removeItem(memoKey);
+      drafts.delete(memoKey);
+      hint.textContent = '저장됨 · ' + privateHint;
+    } catch {
+      drafts.set(memoKey, note.value);
+      hint.textContent = failedHint;
+    }
+  });
+
+  // Selection toolbar + underline pen
+  const actions = document.createElement('div');
+  actions.className = 'ammi-selection';
+  actions.hidden = true;
+  actions.setAttribute('role', 'group');
+  actions.setAttribute('aria-label', '선택한 글');
+  document.body.append(actions);
+
+  let readingBody = null;
+  let blocks = [];
+  let marks = [];
+  let storageKey = '';
+  let chosen = [];
+  let touchRange = null;
+  let hold = 0;
+  let anchor = null;
+  let startX = 0;
+  let startY = 0;
+
+  const shade = document.createElement('div');
+  shade.setAttribute('aria-hidden', 'true');
+  shade.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:9990;overflow:hidden';
+
+  function resetTouch() {
+    clearTimeout(hold);
+    hold = 0;
+    anchor = null;
+    touchRange = null;
+    window.__ammiTouchSelecting = false;
+    shade.replaceChildren();
+    actions.hidden = true;
+  }
+
+  function selectionText() {
+    if (!touchRange) return window.getSelection()?.toString();
+    const fragment = touchRange.cloneContents();
+    fragment.querySelectorAll('br').forEach(el => el.replaceWith('\n'));
+    fragment.querySelectorAll('p,li,blockquote,pre,h2,h3,h4,h5,.verse-row').forEach(el => el.after('\n'));
+    return fragment.textContent.replace(/\n+$/, '');
+  }
+
+  function drawTouch() {
+    if (!touchRange) return;
+    const fragment = document.createDocumentFragment();
+    for (const r of touchRange.getClientRects()) {
+      if (!r.width || !r.height || r.bottom < 0 || r.top > innerHeight) continue;
+      const mark = document.createElement('div');
+      mark.style.cssText = 'position:absolute;background:rgba(47,79,66,0.22);border-radius:3px;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
+      fragment.append(mark);
+    }
+    shade.replaceChildren(fragment);
+  }
+
+  function paint(i) {
+    const el = blocks[i];
+    if (!el) return;
+    for (const span of el.querySelectorAll('.ammi-line')) span.replaceWith(...span.childNodes);
+    el.normalize();
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let pos = 0;
+    const nodes = [];
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      nodes.push([node, pos]);
+      pos += node.length;
+    }
+    for (const [node, start] of nodes) {
+      for (const [, a, b] of marks.filter(m => m[0] === i).sort((x, y) => y[1] - x[1])) {
+        const left = Math.max(0, a - start);
+        const right = Math.min(node.length, b - start);
+        if (left >= right) continue;
+        const range = document.createRange();
+        range.setStart(node, left);
+        range.setEnd(node, right);
+        const span = document.createElement('span');
+        span.className = 'ammi-line';
+        range.surroundContents(span);
+      }
+    }
+  }
+
+  function changeLines(parts, erase) {
+    resetTouch();
+    window.getSelection()?.removeAllRanges();
+    for (const [i, a, b] of parts) {
+      const next = [];
+      let lo = a, hi = b;
+      for (const [j, x, y] of marks) {
+        if (i !== j || x > b || y < a) next.push([j, x, y]);
+        else if (erase) {
+          if (x < a) next.push([j, x, a]);
+          if (y > b) next.push([j, b, y]);
+        } else {
+          lo = Math.min(lo, x);
+          hi = Math.max(hi, y);
+        }
+      }
+      if (!erase) next.push([i, lo, hi]);
+      marks = next;
+      paint(i);
+    }
+    try {
+      if (!marks.length) localStorage.removeItem(storageKey);
+      else localStorage.setItem(storageKey, JSON.stringify(marks.map(([i, a, b]) => [i, a, b, blocks[i].textContent.slice(a, b)])));
+    } catch {
+      alert('이 브라우저에서 밑줄을 저장할 수 없습니다.');
+    }
+  }
+
+  function makeAction(label, handler) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = label;
+    btn.onpointerdown = btn.onmousedown = e => e.preventDefault();
+    btn.onclick = handler;
+    actions.append(btn);
+    return btn;
+  }
+
+  const underlineBtn = makeAction('밑줄 긋기', () => changeLines(chosen, false));
+  const copyBtn = makeAction('복사', async () => {
+    const value = selectionText();
+    if (!value) return;
+    let ok = false;
+    try { await navigator.clipboard.writeText(value); ok = true; }
+    catch {
+      if (touchRange && selectionText() === value) {
+        const temp = document.createElement('textarea');
+        temp.readOnly = true;
+        temp.value = value;
+        temp.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+        document.body.append(temp);
+        try { temp.select(); temp.setSelectionRange(0, value.length); ok = document.execCommand('copy'); } catch {} finally { temp.remove(); }
+      } else if (window.getSelection()?.toString() === value) {
+        try { ok = document.execCommand('copy'); } catch {}
+      }
+    }
+    if (actions.hidden || selectionText() !== value) return;
+    if (ok) copyBtn.textContent = '복사됨';
+    else alert('기기의 기본 복사 메뉴 또는 Ctrl/Cmd+C를 사용해 주세요.');
+    positionActions();
+  });
+  const eraseBtn = makeAction('밑줄 지우기', () => changeLines(chosen, true));
+  makeAction('×', () => { resetTouch(); window.getSelection()?.removeAllRanges(); }).setAttribute('aria-label', '닫기');
+
+  function positionActions() {
+    if (actions.hidden) return;
+    const sel = window.getSelection();
+    if (!touchRange && (!sel?.rangeCount || sel.isCollapsed)) { actions.hidden = true; return; }
+    drawTouch();
+    const v = window.visualViewport;
+    const x = v?.offsetLeft || 0, y = v?.offsetTop || 0;
+    const w = v?.width || innerWidth, h = v?.height || innerHeight;
+    const rects = Array.from((touchRange || sel.getRangeAt(0)).getClientRects()).filter(r => r.width > 0 && r.height > 0 && r.bottom > y && r.top < y + h && r.right > x && r.left < x + w);
+    actions.style.visibility = rects.length ? 'visible' : 'hidden';
+    if (!rects.length) return;
+    actions.style.maxWidth = Math.max(1, w - 16) + 'px';
+    const width = actions.offsetWidth, height = actions.offsetHeight;
+    const first = rects[0], last = rects[rects.length - 1];
+    const gap = matchMedia('(pointer:coarse)').matches ? 22 : 9;
+    const below = last.bottom + gap;
+    const above = first.top - height - gap;
+    const flip = below + height > y + h - 8 && above >= y + 8;
+    const anc = flip ? first : last;
+    const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+    actions.style.left = clamp((anc.left + anc.right - width) / 2, x + 8, x + w - width - 8) + 'px';
+    actions.style.top = clamp(flip ? above : below, y + 8, y + h - height - 8) + 'px';
+  }
+
+  let frame = 0;
+  function followSelection() {
+    if (!actions.hidden && !frame) frame = requestAnimationFrame(() => { frame = 0; positionActions(); });
+  }
+  document.addEventListener('scroll', followSelection, { capture: true, passive: true });
+  window.addEventListener('resize', followSelection);
+  window.visualViewport?.addEventListener('resize', followSelection);
+  window.visualViewport?.addEventListener('scroll', followSelection);
+
+  function showRange(r) {
+    chosen = [];
+    blocks.forEach((el, i) => {
+      if (!r.intersectsNode(el)) return;
+      function offset(node, n, fallback) {
+        if (!el.contains(node)) return fallback;
+        const prefix = document.createRange();
+        prefix.selectNodeContents(el);
+        prefix.setEnd(node, n);
+        return prefix.toString().length;
+      }
+      const a = offset(r.startContainer, r.startOffset, 0);
+      const b = offset(r.endContainer, r.endOffset, el.textContent.length);
+      if (el.textContent.slice(a, b).trim()) chosen.push([i, a, b]);
+    });
+    if (!chosen.length) return;
+    copyBtn.textContent = '복사';
+    eraseBtn.hidden = !chosen.some(([i, a, b]) => marks.some(([j, x, y]) => i === j && x < b && y > a));
+    underlineBtn.hidden = chosen.every(([i, a, b]) => marks.some(([j, x, y]) => i === j && x <= a && y >= b));
+    actions.hidden = false;
+    positionActions();
+  }
+
+  document.addEventListener('selectionchange', () => {
+    if (touchRange || !readingBody) return;
+    const sel = window.getSelection();
+    actions.hidden = true;
+    if (!sel?.rangeCount || sel.isCollapsed || !readingBody.contains(sel.anchorNode) || !readingBody.contains(sel.focusNode)) return;
+    showRange(sel.getRangeAt(0));
+  });
+
+  // iOS / iPadOS custom touch selection (keeps system edit menu out of reading paragraphs only)
+  const appleTouch = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (appleTouch) {
+    document.body.append(shade);
+    readerStyle.textContent += `
+      #reading-body [data-pen-block], #reading-body [data-pen-block] * { -webkit-touch-callout: none !important; -webkit-user-select: none !important; user-select: none !important; }
+      .ammi-selection { -webkit-touch-callout: none; -webkit-user-select: none; }
+    `;
+    function point(x, y) {
+      if (!readingBody) return null;
+      const block = document.elementFromPoint(x, y)?.closest('[data-pen-block]');
+      if (!block || !readingBody.contains(block)) return null;
+      const r = document.caretRangeFromPoint?.(x, y);
+      if (r && r.startContainer.nodeType === 3 && block.contains(r.startContainer) && r.startContainer.length) return r;
+      const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+      const probe = document.createRange();
+      let best = null, distance = Infinity;
+      while (walker.nextNode()) {
+        const n = walker.currentNode;
+        probe.selectNodeContents(n);
+        const bx = probe.getBoundingClientRect();
+        if (y < bx.top - 12 || y > bx.bottom + 12) continue;
+        for (let j = 0; j < n.length; j++) {
+          probe.setStart(n, j); probe.setEnd(n, j + 1);
+          const b = probe.getBoundingClientRect();
+          const d = Math.abs(y - (b.top + b.bottom) / 2) * 3 + Math.abs(x - (b.left + b.right) / 2);
+          if (d < distance) { distance = d; best = probe.cloneRange(); best.collapse(x < (b.left + b.right) / 2); }
+        }
+      }
+      return best;
+    }
+    function begin(x, y) {
+      const r = point(x, y);
+      if (!r) return;
+      const n = r.startContainer, t = n.data;
+      let a = Math.min(r.startOffset, t.length - 1);
+      if (a > 0 && /\s/.test(t[a])) a--;
+      anchor = r.cloneRange();
+      window.__ammiTouchSelecting = true;
+      let b = a + 1;
+      while (a > 0 && !/\s/.test(t[a - 1])) a--;
+      while (b < t.length && !/\s/.test(t[b])) b++;
+      r.setStart(n, a); r.setEnd(n, b);
+      touchRange = r;
+      drawTouch();
+    }
+    document.addEventListener('touchstart', e => {
+      if (actions.contains(e.target)) return;
+      if (touchRange || hold) resetTouch();
+      if (!readingBody || e.touches.length !== 1 || !readingBody.contains(e.target) || !e.target.closest('[data-pen-block]') || e.target.closest('a,button,textarea,input')) return;
+      const { clientX: x, clientY: y } = e.touches[0];
+      startX = x; startY = y;
+      hold = setTimeout(() => { hold = 0; begin(x, y); }, 320);
+    }, { passive: true });
+    document.addEventListener('touchmove', e => {
+      if (!readingBody) return;
+      if (e.touches.length !== 1) { if (anchor || hold) resetTouch(); return; }
+      const { clientX: x, clientY: y } = e.touches[0];
+      if (!anchor) {
+        if (hold && Math.hypot(x - startX, y - startY) > 9) { clearTimeout(hold); hold = 0; }
+        return;
+      }
+      if (e.cancelable) e.preventDefault();
+      const end = point(x, y);
+      if (!end) return;
+      const order = anchor.compareBoundaryPoints(Range.START_TO_START, end);
+      if (!order) return;
+      const [a, b] = order < 0 ? [anchor, end] : [end, anchor];
+      const r = a.cloneRange();
+      r.setEnd(b.startContainer, b.startOffset);
+      touchRange = r;
+      drawTouch();
+    }, { passive: false });
+    document.addEventListener('touchend', e => {
+      clearTimeout(hold); hold = 0;
+      if (!anchor) return;
+      if (e.cancelable) e.preventDefault();
+      anchor = null;
+      showRange(touchRange);
+      if (actions.hidden) resetTouch();
+    }, { passive: false });
+    document.addEventListener('touchcancel', resetTouch);
+    document.addEventListener('contextmenu', e => {
+      if (readingBody && readingBody.contains(e.target) && e.target.closest('[data-pen-block]') && !e.target.closest('a,input,textarea,button')) {
+        e.preventDefault();
+      }
+    });
+  }
+
+  function refresh() {
+    resetTouch();
+    chosen = [];
+    readingBody = document.getElementById('reading-body');
+    if (!readingBody || !readingBody.dataset.pageId) {
+      memo.hidden = true;
+      showMemo(false);
+      blocks = [];
+      marks = [];
+      return;
+    }
+
+    // Load per-day collapsible memo
+    memo.hidden = false;
+    const mId = readingBody.dataset.memoId || readingBody.dataset.pageId;
+    const title = readingBody.dataset.readingTitle || '본문 메모';
+    const nextMemoKey = 'ammi.memo.v1:' + mId;
+    if (memoKey !== nextMemoKey) {
+      memoKey = nextMemoKey;
+      memo.querySelector('strong').textContent = title;
+      note.value = drafts.get(memoKey) || '';
+      try {
+        if (!drafts.has(memoKey)) note.value = localStorage.getItem(memoKey) || '';
+        hint.textContent = drafts.has(memoKey) ? failedHint : privateHint;
+      } catch {
+        hint.textContent = failedHint;
+      }
+      showMemo(false);
+    } else {
+      toggle.textContent = box.hidden ? (note.value ? '✎ 내 메모' : '✎ 메모') : '접기 ⌄';
+    }
+
+    // Init underline blocks on readable pages (skip question-only form blocks)
+    storageKey = 'ammi.lines.v1:' + readingBody.dataset.pageId;
+    blocks = Array.from(readingBody.querySelectorAll('p,li,blockquote,pre,.verse-row')).filter(el =>
+      !el.closest('aside,form,button,[hidden],.question-privacy-box,.question-card') &&
+      !el.querySelector('button,input,textarea,p,li,blockquote,pre') &&
+      el.textContent.trim()
+    );
+    blocks.forEach(el => { el.dataset.penBlock = ''; });
+
+    // Subtle tip on pages that have underlineable blocks
+    if (blocks.length && !readingBody.querySelector('.ammi-underline-tip')) {
+      const tip = document.createElement('div');
+      tip.className = 'ammi-underline-tip';
+      tip.textContent = '글을 드래그(아이폰은 길게 누른 채 드래그)하면 ‘밑줄 긋기’와 ‘복사’가 나타나요.';
+      readingBody.prepend(tip);
+    }
+
+    marks = [];
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      for (const [i, a, b, t] of saved) {
+        if ([i, a, b].every(Number.isInteger) && a >= 0 && a < b && blocks[i] && b <= blocks[i].textContent.length && blocks[i].textContent.slice(a, b) === t) {
+          marks.push([i, a, b]);
+        }
+      }
+    } catch {}
+    blocks.forEach((el, i) => {
+      if (el.querySelector('.ammi-line') || marks.some(m => m[0] === i)) paint(i);
+    });
+  }
+
+  window.addEventListener('hashchange', () => { showMemo(false); resetTouch(); chosen = []; });
+  window.__ammiReadingToolsRefresh = refresh;
+  refresh();
+})();
+</script>
+
 </body>
 </html>
