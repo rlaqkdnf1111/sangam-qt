@@ -5420,6 +5420,6 @@
     }
   ],
   "settings": {
-    "lockFutureDates": true
+    "lockFutureDates": false
   }
 }
